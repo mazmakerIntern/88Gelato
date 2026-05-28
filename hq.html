@@ -6,60 +6,6 @@
   <title>88 Gelato — HQ Admin Console</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/styles.css?v=4" />
-  <style>
-    /* Thailand region map */
-    .th-map-wrap {
-      position: relative;
-      background: linear-gradient(180deg, oklch(0.98 0.005 200) 0%, oklch(0.97 0.01 210) 100%);
-      border-radius: var(--radius-lg);
-      padding: 0.75rem;
-      border: 1px solid var(--border);
-    }
-    .th-map { display: block; width: 100%; max-width: 280px; max-height: 220px; height: auto; margin: 0 auto; }
-    .th-region {
-      stroke: white; stroke-width: 1.2;
-      transition: opacity 0.2s, filter 0.2s;
-      cursor: pointer;
-    }
-    .th-region:hover { filter: brightness(1.08); }
-    .th-region.heat-0 { fill: oklch(0.94 0.02 28); }
-    .th-region.heat-1 { fill: oklch(0.86 0.08 28); }
-    .th-region.heat-2 { fill: oklch(0.75 0.14 28); }
-    .th-region.heat-3 { fill: oklch(0.65 0.20 28); }
-    .th-region.heat-4 { fill: oklch(0.55 0.24 28); }
-    .th-region-label {
-      fill: oklch(0.30 0.02 28); font-size: 9px; font-weight: 600;
-      pointer-events: none;
-    }
-    .th-pin { fill: var(--destructive); stroke: white; stroke-width: 1.5; }
-    .th-pin.top { fill: oklch(0.40 0.20 28); }
-    .th-pin-suggest { fill: none; stroke: var(--primary); stroke-width: 1.8; stroke-dasharray: 3 2; }
-    .th-pin-label {
-      fill: oklch(0.25 0.02 28); font-size: 7px; font-weight: 600;
-      pointer-events: none;
-      paint-order: stroke; stroke: white; stroke-width: 2.5;
-    }
-    .th-pin-label.suggest { fill: var(--primary); }
-
-    .map-legend {
-      display: flex; flex-wrap: wrap; gap: 0.75rem;
-      margin-top: 0.75rem; font-size: 0.7rem; color: var(--muted-foreground);
-      align-items: center;
-    }
-    .map-legend-scale {
-      display: inline-flex; align-items: center; gap: 2px; margin-left: auto;
-    }
-    .map-legend-scale-cell {
-      width: 16px; height: 10px; border-radius: 2px;
-    }
-    .data-source-note {
-      display: flex; align-items: center; gap: 0.5rem;
-      padding: 0.6rem 0.85rem; margin-top: 0.75rem;
-      background: var(--muted); border-radius: var(--radius-md);
-      font-size: 0.72rem; color: var(--muted-foreground);
-    }
-    .data-source-note svg { width: 14px; height: 14px; flex-shrink: 0; color: var(--primary); }
-  </style>
 </head>
 <body>
 
@@ -111,7 +57,7 @@
       <a class="nav-item" href="#approval" data-module-link="approval" data-title="Approval Hub">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
         Approval Hub
-        <span class="nav-badge">12</span>
+        <span class="nav-badge">5</span>
       </a>
       <a class="nav-item" href="#recipe" data-module-link="recipe" data-title="Recipe & BOM">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg>
@@ -152,10 +98,6 @@
       <a class="nav-item" href="#audit" data-module-link="audit" data-title="Fraud Prevention & Audit">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
         Audit & Fraud Prevention
-      </a>
-      <a class="nav-item" href="#integration" data-module-link="integration" data-title="Integration & Technology">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-        Integration & Tech
       </a>
     </div>
 
@@ -458,128 +400,8 @@
         </div>
       </div>
 
-      <div class="grid grid-2 mb-4" style="align-items: start">
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">แผนที่สาขา (Region Heatmap)</div>
-            <span class="badge badge-ghost">14 สาขา · 5 ภาค</span>
-          </div>
-          <div class="card-body" style="max-height: 308px; overflow: hidden">
-            <div class="th-map-wrap">
-              <svg class="th-map" viewBox="0 0 200 340" xmlns="http://www.w3.org/2000/svg" aria-label="แผนที่ประเทศไทย แสดงสาขาแยกตามภูมิภาค">
-                <!-- Regions (heat-shaded by sales share) -->
-                <g>
-                  <path class="th-region heat-1" d="M50 28 L72 20 L108 22 L132 32 L142 58 L138 92 L115 98 L82 95 L52 92 L45 65 Z">
-                    <title>ภาคเหนือ · 1 สาขา · ฿890K (8%)</title>
-                  </path>
-                  <path class="th-region heat-2" d="M115 78 L142 72 L172 88 L182 125 L175 160 L150 175 L120 172 L112 138 L114 95 Z">
-                    <title>ภาคอีสาน · 3 สาขา · ฿1.64M (15%)</title>
-                  </path>
-                  <path class="th-region heat-0" d="M48 92 L65 100 L62 158 L52 188 L36 175 L22 142 L22 110 L34 96 Z">
-                    <title>ภาคตะวันตก · 0 สาขา · 0%</title>
-                  </path>
-                  <path class="th-region heat-4" d="M68 95 L115 98 L112 130 L108 158 L102 178 L78 178 L65 162 L65 130 Z">
-                    <title>กรุงเทพฯ & ปริมณฑล · 6 สาขา · ฿6.74M (61%)</title>
-                  </path>
-                  <path class="th-region heat-1" d="M112 162 L142 170 L162 188 L158 215 L132 210 L112 198 Z">
-                    <title>ภาคตะวันออก · 2 สาขา · ฿1.33M (12%)</title>
-                  </path>
-                  <path class="th-region heat-2" d="M80 198 L112 200 L118 232 L108 268 L98 298 L88 318 L78 312 L75 280 L76 244 L78 215 Z">
-                    <title>ภาคใต้ · 2 สาขา · ฿2.10M (19%)</title>
-                  </path>
-                </g>
 
-                <!-- Region labels (เลี่ยงตำแหน่งที่มี pin) -->
-                <g class="th-region-label" style="font-size:8px; opacity:0.55">
-                  <text x="92" y="40" text-anchor="middle">เหนือ</text>
-                  <text x="170" y="148" text-anchor="middle">อีสาน</text>
-                  <text x="32" y="150" text-anchor="middle">ตก</text>
-                  <text x="152" y="208" text-anchor="middle">ตอ.</text>
-                  <text x="108" y="240" text-anchor="middle">ใต้</text>
-                </g>
-
-                <!-- Branch pins -->
-                <!-- Bangkok cluster (6 branches) -->
-                <g>
-                  <circle class="th-pin top" cx="90" cy="155" r="6">
-                    <title>กรุงเทพฯ · 6 สาขา (Central World, Iconsiam, Siam Square, EmQuartier, Mega Bangna, Future Park)</title>
-                  </circle>
-                  <text class="th-pin-label" x="98" y="158">BKK · 6</text>
-                </g>
-                <!-- Chiang Mai -->
-                <g>
-                  <circle class="th-pin" cx="80" cy="58" r="3.5"><title>MAYA Chiang Mai</title></circle>
-                  <text class="th-pin-label" x="86" y="61">เชียงใหม่</text>
-                </g>
-                <!-- Khon Kaen -->
-                <g>
-                  <circle class="th-pin" cx="155" cy="108" r="3.5"><title>CentralPlaza Khon Kaen</title></circle>
-                  <text class="th-pin-label" x="161" y="111">ขอนแก่น</text>
-                </g>
-                <!-- Korat -->
-                <g>
-                  <circle class="th-pin" cx="132" cy="138" r="3.5"><title>Terminal 21 Korat</title></circle>
-                  <text class="th-pin-label" x="138" y="141">โคราช</text>
-                </g>
-                <!-- Pattaya/Chonburi -->
-                <g>
-                  <circle class="th-pin" cx="122" cy="188" r="3.5"><title>Pattaya</title></circle>
-                  <text class="th-pin-label" x="100" y="191" text-anchor="end">พัทยา</text>
-                </g>
-                <!-- Rayong -->
-                <g>
-                  <circle class="th-pin" cx="140" cy="200" r="3.5"><title>CentralPlaza Rayong</title></circle>
-                  <text class="th-pin-label" x="146" y="203">ระยอง</text>
-                </g>
-                <!-- Phuket -->
-                <g>
-                  <circle class="th-pin" cx="84" cy="262" r="3.5"><title>Robinson Phuket</title></circle>
-                  <text class="th-pin-label" x="78" y="265" text-anchor="end">ภูเก็ต</text>
-                </g>
-                <!-- Hat Yai -->
-                <g>
-                  <circle class="th-pin" cx="94" cy="298" r="3.5"><title>CentralFestival Hat Yai</title></circle>
-                  <text class="th-pin-label" x="100" y="301">หาดใหญ่</text>
-                </g>
-
-                <!-- Suggested expansion (dashed) -->
-                <g>
-                  <circle class="th-pin-suggest" cx="128" cy="195" r="4.5"><title>แนะนำ: Pattaya Beach</title></circle>
-                  <text class="th-pin-label suggest" x="134" y="180">+ Pattaya 2</text>
-                </g>
-                <g>
-                  <circle class="th-pin-suggest" cx="138" cy="128" r="4.5"><title>แนะนำ: The Mall โคราช</title></circle>
-                  <text class="th-pin-label suggest" x="144" y="125">+ โคราช 2</text>
-                </g>
-                <g>
-                  <circle class="th-pin-suggest" cx="96" cy="282" r="4.5"><title>แนะนำ: CentralFestival Samui</title></circle>
-                  <text class="th-pin-label suggest" x="102" y="279">+ สมุย</text>
-                </g>
-              </svg>
-
-              <div class="map-legend">
-                <span style="display:inline-flex; align-items:center; gap:0.35rem"><span style="width:8px; height:8px; background:var(--destructive); border-radius:50%; border:1.5px solid white; box-shadow:0 0 0 1px var(--border)"></span> สาขาปัจจุบัน</span>
-                <span style="display:inline-flex; align-items:center; gap:0.35rem"><span style="width:8px; height:8px; border-radius:50%; border:1.5px dashed var(--primary)"></span> แนะนำขยาย</span>
-                <div class="map-legend-scale">
-                  <span>น้อย</span>
-                  <span class="map-legend-scale-cell" style="background:oklch(0.94 0.02 28)"></span>
-                  <span class="map-legend-scale-cell" style="background:oklch(0.86 0.08 28)"></span>
-                  <span class="map-legend-scale-cell" style="background:oklch(0.75 0.14 28)"></span>
-                  <span class="map-legend-scale-cell" style="background:oklch(0.65 0.20 28)"></span>
-                  <span class="map-legend-scale-cell" style="background:oklch(0.55 0.24 28)"></span>
-                  <span>มาก</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="data-source-note">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-              <span>ข้อมูลภูมิภาค & ประชากร ดึงจาก <b>Google Maps API + Places API</b> · บันทึกเพิ่มเติมโดย HQ ผ่านฟอร์ม "เพิ่มทำเลที่สนใจ"</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
+      <div class="card mb-4">
           <div class="card-header"><div class="card-title">ยอดขายแยกภูมิภาค</div></div>
           <div class="card-body" style="padding:0">
             <table class="tbl">
@@ -593,9 +415,6 @@
                 <tr><td><b>ภาคตะวันตก</b></td><td class="td-num">0</td><td class="td-num">—</td><td class="td-num">0%</td><td class="td-num"><span class="badge badge-default">โอกาส</span></td></tr>
               </tbody>
             </table>
-          </div>
-        </div>
-      </div>
 
       <div class="card">
         <div class="card-header">
@@ -742,7 +561,7 @@
                 <tr><td><b>Robinson Phuket</b><div class="text-xs text-muted">ภูเก็ต</div></td><td>คุณวิชิต ค.</td><td class="td-num">5% + 1%</td><td>5 พ.ค. 67</td><td><span class="status-pill online">✓ Sync</span></td><td><span class="status-pill online">✓ ครบ</span></td><td><span class="status-pill online">เปิดบริการ</span></td><td><span class="badge badge-success">Active</span></td><td><button class="btn btn-ghost btn-sm">จัดการ</button></td></tr>
                 <tr style="background: oklch(0.75 0.14 60 / 0.06)"><td><b>The Mall โคราช</b><div class="text-xs text-muted">นครราชสีมา</div></td><td>คุณนภัสสร ก. <span class="text-xs text-muted">(ใหม่)</span></td><td class="td-num">5% + 1%</td><td>15 มิ.ย. 69</td><td><span class="status-pill online">✓ Sync</span></td><td><span class="status-pill warn">3/5</span></td><td><span class="status-pill warn">เตรียม Soft Open</span></td><td><span class="badge badge-warning">Onboarding</span></td><td><button class="btn btn-default btn-sm">ดำเนินการต่อ</button></td></tr>
                 <tr style="background: oklch(0.75 0.14 60 / 0.06)"><td><b>CentralFestival Samui</b><div class="text-xs text-muted">สุราษฎร์ฯ</div></td><td>คุณกิตติพงษ์ ต. <span class="text-xs text-muted">(ใหม่)</span></td><td class="td-num">Tiered 4-7%</td><td>1 ก.ค. 69</td><td><span class="status-pill warn">รอ Sync</span></td><td><span class="status-pill alert">0/5</span></td><td><span class="status-pill offline">ยังไม่เริ่ม</span></td><td><span class="badge badge-warning">Onboarding</span></td><td><button class="btn btn-default btn-sm">ดำเนินการต่อ</button></td></tr>
-                <tr style="background: oklch(0.55 0.24 28 / 0.04)"><td><b>Central Pattaya Beach</b><div class="text-xs text-muted">ชลบุรี · ทำเลใหม่</div></td><td>—</td><td class="td-num">รอเลือก</td><td>—</td><td><span class="status-pill offline">—</span></td><td><span class="status-pill offline">—</span></td><td><span class="status-pill offline">—</span></td><td><span class="badge badge-info">รออนุมัติ</span></td><td><button class="btn btn-outline btn-sm">รีวิว</button></td></tr>
+                <tr style="background: oklch(0.55 0.24 340 / 0.04)"><td><b>Central Pattaya Beach</b><div class="text-xs text-muted">ชลบุรี · ทำเลใหม่</div></td><td>—</td><td class="td-num">รอเลือก</td><td>—</td><td><span class="status-pill offline">—</span></td><td><span class="status-pill offline">—</span></td><td><span class="status-pill offline">—</span></td><td><span class="badge badge-info">รออนุมัติ</span></td><td><button class="btn btn-outline btn-sm">รีวิว</button></td></tr>
               </tbody>
             </table>
           </div>
@@ -848,7 +667,7 @@
       <div class="page-header">
         <div>
           <h2>Approval Hub</h2>
-          <p>รวมศูนย์คำขอจากทุกสาขา · แก้เมนู · ส่วนลดพิเศษ · ขยายเครดิต</p>
+          <p>รวมศูนย์คำขอจากทุกสาขา · โปรโมชั่น · ขยายเครดิต</p>
         </div>
         <div class="flex gap-2">
           <button class="btn btn-outline">Export ประวัติ</button>
@@ -856,72 +675,19 @@
       </div>
 
       <div class="grid grid-4 mb-4">
-        <div class="stat"><div class="stat-label">รออนุมัติ</div><div class="stat-value" style="color:var(--warning)">12</div><div class="stat-delta">เร่งด่วน 3</div></div>
+        <div class="stat"><div class="stat-label">รออนุมัติ</div><div class="stat-value" style="color:var(--warning)">5</div><div class="stat-delta">เร่งด่วน 1</div></div>
         <div class="stat"><div class="stat-label">อนุมัติเดือนนี้</div><div class="stat-value">48</div><div class="stat-delta">อัตรา 87%</div></div>
         <div class="stat"><div class="stat-label">ปฏิเสธ</div><div class="stat-value">7</div><div class="stat-delta">ระบุเหตุผลครบ</div></div>
         <div class="stat"><div class="stat-label">เวลาเฉลี่ย</div><div class="stat-value">4.8 ชม.</div><div class="stat-delta">เป้า ≤ 24 ชม.</div></div>
       </div>
 
       <div class="tabs-line">
-        <button class="tab-line active">ทั้งหมด (12)</button>
-        <button class="tab-line">ขอแก้เมนู (3)</button>
-        <button class="tab-line">ส่วนลดพิเศษ (4)</button>
-
+        <button class="tab-line active">ทั้งหมด (5)</button>
+        <button class="tab-line">โปรโมชั่น (2)</button>
         <button class="tab-line">อื่นๆ (3)</button>
       </div>
 
       <div class="grid" style="grid-template-columns: 1fr; gap:0.75rem">
-        <div class="card" style="border-left:3px solid var(--primary)">
-          <div style="padding:1rem 1.25rem; display:flex; gap:1rem; align-items:start">
-            <!-- Escalation chain avatars -->
-            <div style="display:flex; flex-direction:column; align-items:center; gap:0.2rem; padding-top:0.1rem">
-              <div class="avatar avatar-sm" title="Cashier ต้นขอ">นภ</div>
-              <div style="width:1px; height:12px; background:var(--border)"></div>
-              <div class="avatar avatar-sm" style="background:var(--brand-100); color:var(--primary)" title="Branch FM รับรองและส่งต่อ">สม</div>
-              <div style="font-size:0.58rem; color:var(--muted-foreground); text-align:center; line-height:1.3; margin-top:2px">ผ่าน<br>Branch</div>
-            </div>
-            <div style="flex:1">
-              <div class="flex items-center gap-2 mb-1" style="flex-wrap:wrap">
-                <b>ขอเพิ่ม Mochi Topping</b>
-                <span class="badge badge-warning">แก้เมนู</span>
-                <span class="text-xs text-muted">· Siam Square · 15 พ.ค. (11 วัน)</span>
-              </div>
-              <div class="text-sm mb-2">
-                <span class="text-muted">Cashier (นภัสสร ก.):</span> "ลูกค้าวัยรุ่นถามบ่อย ขอเพิ่ม Mochi เป็น Topping ราคา ฿35"
-              </div>
-              <div style="background:oklch(0.97 0.015 240); border:1px solid var(--border); border-radius:var(--radius-sm); padding:0.45rem 0.7rem; font-size:0.79rem">
-                <span class="text-muted">ความเห็น Branch FM (สมศักดิ์ ธ.):</span>
-                " ยืนยันว่าลูกค้าถามเป็นประจำ — เห็นควรอนุมัติเพื่อ differentiate จากร้านข้างๆ"
-              </div>
-              <div class="text-xs text-muted mt-1">เส้นทาง: Cashier → Branch FM ส่งต่อ 16 พ.ค. → <b>รอ HQ ตัดสินใจ</b></div>
-            </div>
-            <div class="flex gap-2" style="flex-shrink:0; flex-direction:column; align-items:flex-end">
-              <button class="btn btn-default btn-sm">อนุมัติ</button>
-              <button class="btn btn-destructive btn-sm">ปฏิเสธ</button>
-              <button class="btn btn-outline btn-sm">ขอข้อมูลเพิ่ม</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div style="padding:1rem 1.25rem; display:flex; gap:1rem; align-items:center">
-            <div class="avatar">PK</div>
-            <div style="flex:1">
-              <div class="flex items-center gap-2 mb-1">
-                <b>ส่วนลดพิเศษ 30% ครั้งเดียว</b>
-                <span class="badge badge-warning">ส่วนลด</span>
-                <span class="text-xs text-muted">· Phuket · เร่งด่วน · 2 ชม.</span>
-              </div>
-              <div class="text-sm">"ลูกค้า Influencer 1.2M followers ขอถ่ายคอนเทนต์ที่ร้าน" — กชกร พ.</div>
-            </div>
-            <div class="flex gap-2">
-              <button class="btn btn-outline btn-sm">ดูข้อมูลเพิ่ม</button>
-              <button class="btn btn-destructive btn-sm">ปฏิเสธ</button>
-              <button class="btn btn-default btn-sm">อนุมัติ</button>
-            </div>
-          </div>
-        </div>
-
         <div class="card">
           <div style="padding:1rem 1.25rem; display:flex; gap:1rem; align-items:center">
             <div class="avatar">CW</div>
@@ -935,7 +701,7 @@
             </div>
             <div class="flex gap-2">
               <button class="btn btn-outline btn-sm">ดูยอดย้อนหลัง</button>
-              <button class="btn btn-destructive btn-sm">ปฏิเสธ</button>
+              <button class="btn btn-default btn-sm">ปฏิเสธ</button>
               <button class="btn btn-default btn-sm">อนุมัติ</button>
             </div>
           </div>
@@ -1100,26 +866,76 @@
         <div class="card">
           <div class="card-header"><div class="card-title">รายได้ vs กำไรสุทธิ — 12 เดือนล่าสุด</div></div>
           <div class="card-body">
-            <div class="bars" style="height:200px">
-              <div class="bar" style="height:55%; background:var(--chart-3)"></div>
-              <div class="bar" style="height:60%; background:var(--chart-3)"></div>
-              <div class="bar" style="height:65%; background:var(--chart-3)"></div>
-              <div class="bar" style="height:70%; background:var(--chart-3)"></div>
-              <div class="bar" style="height:75%; background:var(--chart-3)"></div>
-              <div class="bar" style="height:78%; background:var(--chart-3)"></div>
-              <div class="bar" style="height:80%; background:var(--chart-3)"></div>
-              <div class="bar" style="height:85%; background:var(--chart-3)"></div>
-              <div class="bar" style="height:88%; background:var(--chart-3)"></div>
-              <div class="bar" style="height:90%; background:var(--chart-3)"></div>
-              <div class="bar" style="height:92%; background:var(--chart-3)"></div>
-              <div class="bar" style="height:95%; background:var(--brand-700)"></div>
+            <!-- Dual-bar chart: Revenue (blue) + Net Profit (pink) per month -->
+            <div class="bars" style="height:220px; gap:5px">
+              <!-- มิ.ย. Summer peak -->
+              <div style="flex:1; display:flex; align-items:flex-end; gap:2px; height:100%">
+                <div style="flex:1; height:72%; background:var(--chart-3); border-radius:3px 3px 0 0; opacity:0.85"></div>
+                <div style="flex:1; height:20%; background:var(--primary); border-radius:3px 3px 0 0"></div>
+              </div>
+              <!-- ก.ค. Rainy starts, dip -->
+              <div style="flex:1; display:flex; align-items:flex-end; gap:2px; height:100%">
+                <div style="flex:1; height:59%; background:var(--chart-3); border-radius:3px 3px 0 0; opacity:0.85"></div>
+                <div style="flex:1; height:13%; background:var(--primary); border-radius:3px 3px 0 0"></div>
+              </div>
+              <!-- ส.ค. Full rainy -->
+              <div style="flex:1; display:flex; align-items:flex-end; gap:2px; height:100%">
+                <div style="flex:1; height:54%; background:var(--chart-3); border-radius:3px 3px 0 0; opacity:0.85"></div>
+                <div style="flex:1; height:10%; background:var(--primary); border-radius:3px 3px 0 0"></div>
+              </div>
+              <!-- ก.ย. Late rainy, slight recovery -->
+              <div style="flex:1; display:flex; align-items:flex-end; gap:2px; height:100%">
+                <div style="flex:1; height:62%; background:var(--chart-3); border-radius:3px 3px 0 0; opacity:0.85"></div>
+                <div style="flex:1; height:16%; background:var(--primary); border-radius:3px 3px 0 0"></div>
+              </div>
+              <!-- ต.ค. Cool season -->
+              <div style="flex:1; display:flex; align-items:flex-end; gap:2px; height:100%">
+                <div style="flex:1; height:68%; background:var(--chart-3); border-radius:3px 3px 0 0; opacity:0.85"></div>
+                <div style="flex:1; height:18%; background:var(--primary); border-radius:3px 3px 0 0"></div>
+              </div>
+              <!-- พ.ย. Peak cool -->
+              <div style="flex:1; display:flex; align-items:flex-end; gap:2px; height:100%">
+                <div style="flex:1; height:74%; background:var(--chart-3); border-radius:3px 3px 0 0; opacity:0.85"></div>
+                <div style="flex:1; height:22%; background:var(--primary); border-radius:3px 3px 0 0"></div>
+              </div>
+              <!-- ธ.ค. Holiday spike -->
+              <div style="flex:1; display:flex; align-items:flex-end; gap:2px; height:100%">
+                <div style="flex:1; height:83%; background:var(--chart-3); border-radius:3px 3px 0 0; opacity:0.85"></div>
+                <div style="flex:1; height:28%; background:var(--primary); border-radius:3px 3px 0 0"></div>
+              </div>
+              <!-- ม.ค. Post-holiday dip -->
+              <div style="flex:1; display:flex; align-items:flex-end; gap:2px; height:100%">
+                <div style="flex:1; height:52%; background:var(--chart-3); border-radius:3px 3px 0 0; opacity:0.85"></div>
+                <div style="flex:1; height:9%; background:var(--primary); border-radius:3px 3px 0 0"></div>
+              </div>
+              <!-- ก.พ. Recovery -->
+              <div style="flex:1; display:flex; align-items:flex-end; gap:2px; height:100%">
+                <div style="flex:1; height:65%; background:var(--chart-3); border-radius:3px 3px 0 0; opacity:0.85"></div>
+                <div style="flex:1; height:17%; background:var(--primary); border-radius:3px 3px 0 0"></div>
+              </div>
+              <!-- มี.ค. Growing -->
+              <div style="flex:1; display:flex; align-items:flex-end; gap:2px; height:100%">
+                <div style="flex:1; height:73%; background:var(--chart-3); border-radius:3px 3px 0 0; opacity:0.85"></div>
+                <div style="flex:1; height:21%; background:var(--primary); border-radius:3px 3px 0 0"></div>
+              </div>
+              <!-- เม.ย. Songkran spike! -->
+              <div style="flex:1; display:flex; align-items:flex-end; gap:2px; height:100%">
+                <div style="flex:1; height:88%; background:var(--chart-3); border-radius:3px 3px 0 0; opacity:0.85"></div>
+                <div style="flex:1; height:30%; background:var(--primary); border-radius:3px 3px 0 0"></div>
+              </div>
+              <!-- พ.ค. Current (highlighted) -->
+              <div style="flex:1; display:flex; align-items:flex-end; gap:2px; height:100%">
+                <div style="flex:1; height:95%; background:var(--chart-3); border-radius:3px 3px 0 0; box-shadow:0 0 0 2px var(--primary)"></div>
+                <div style="flex:1; height:26%; background:var(--primary); border-radius:3px 3px 0 0; box-shadow:0 0 0 2px var(--primary)"></div>
+              </div>
             </div>
-            <div class="bar-values">
-              <span class="bar-label">มิ.ย.</span><span class="bar-label">ก.ค.</span><span class="bar-label">ส.ค.</span><span class="bar-label">ก.ย.</span><span class="bar-label">ต.ค.</span><span class="bar-label">พ.ย.</span><span class="bar-label">ธ.ค.</span><span class="bar-label">ม.ค.</span><span class="bar-label">ก.พ.</span><span class="bar-label">มี.ค.</span><span class="bar-label">เม.ย.</span><span class="bar-label">พ.ค.</span>
+            <div class="bar-values" style="gap:5px">
+              <span class="bar-label" style="flex:1">มิ.ย.</span><span class="bar-label" style="flex:1">ก.ค.</span><span class="bar-label" style="flex:1">ส.ค.</span><span class="bar-label" style="flex:1">ก.ย.</span><span class="bar-label" style="flex:1">ต.ค.</span><span class="bar-label" style="flex:1">พ.ย.</span><span class="bar-label" style="flex:1">ธ.ค.</span><span class="bar-label" style="flex:1">ม.ค.</span><span class="bar-label" style="flex:1">ก.พ.</span><span class="bar-label" style="flex:1">มี.ค.</span><span class="bar-label" style="flex:1">เม.ย.</span><span class="bar-label" style="flex:1">พ.ค.</span>
             </div>
             <div class="flex gap-3 mt-3 text-xs">
               <span><span class="dot" style="background:var(--chart-3)"></span> รายได้</span>
-              <span><span class="dot" style="background:var(--brand-700)"></span> กำลังจะปิดเดือน</span>
+              <span><span class="dot" style="background:var(--primary)"></span> กำไรสุทธิ</span>
+              <span class="text-muted" style="margin-left:auto">* เส้นขอบ = เดือนปัจจุบัน (ยังไม่ปิด)</span>
             </div>
           </div>
         </div>
@@ -1523,15 +1339,15 @@
           <div class="heatmap-legend">
             <span>น้อย</span>
             <span class="heatmap-legend-cells">
-              <span class="heatmap-legend-cell" style="background:oklch(0.92 0.04 28)"></span>
-              <span class="heatmap-legend-cell" style="background:oklch(0.82 0.10 28)"></span>
-              <span class="heatmap-legend-cell" style="background:oklch(0.70 0.17 28)"></span>
-              <span class="heatmap-legend-cell" style="background:oklch(0.60 0.22 28)"></span>
-              <span class="heatmap-legend-cell" style="background:oklch(0.50 0.24 28)"></span>
+              <span class="heatmap-legend-cell" style="background:oklch(0.92 0.04 340)"></span>
+              <span class="heatmap-legend-cell" style="background:oklch(0.82 0.10 340)"></span>
+              <span class="heatmap-legend-cell" style="background:oklch(0.70 0.17 340)"></span>
+              <span class="heatmap-legend-cell" style="background:oklch(0.60 0.22 340)"></span>
+              <span class="heatmap-legend-cell" style="background:oklch(0.50 0.24 340)"></span>
             </span>
             <span>มาก</span>
             <span style="margin-left:0.75rem; display:inline-flex; align-items:center; gap:0.25rem">
-              <span style="display:inline-block; width:14px; height:14px; background:oklch(0.50 0.24 28); border-radius:3px; color:white; font-size:9px; line-height:14px; text-align:center">★</span>
+              <span style="display:inline-block; width:14px; height:14px; background:oklch(0.50 0.24 340); border-radius:3px; color:white; font-size:9px; line-height:14px; text-align:center">★</span>
               Peak สูงสุด
             </span>
             <span style="margin-left:auto">Hover ที่ช่องเพื่อดูยอดละเอียด · ข้อมูลรวม 14 สาขา</span>
@@ -1701,123 +1517,7 @@
     </section>
 
     <!-- ============ INTEGRATION & TECH ============ -->
-    <section class="module-section" data-module="integration">
-      <div class="page-header">
-        <div>
-          <h2>Integration & Technology</h2>
-          <p>Hardware · Cloud Infrastructure · External APIs · ดูสถานะระบบและการเชื่อมต่อทั้งหมด</p>
-        </div>
-        <div class="flex gap-2">
-          <button class="btn btn-outline"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg> System Health</button>
-        </div>
-      </div>
 
-      <div class="grid grid-4 mb-4">
-        <div class="stat"><div class="stat-label">System Status</div><div class="stat-value" style="color:var(--success)">All OK</div><div class="stat-delta up">99.94% uptime 30 วัน</div></div>
-        <div class="stat"><div class="stat-label">POS Terminals</div><div class="stat-value">28 / 28</div><div class="stat-delta">14 สาขา · 2 เครื่อง/สาขา</div></div>
-        <div class="stat"><div class="stat-label">Printer Online</div><div class="stat-value">26 / 28</div><div class="stat-delta down">2 เครื่อง Offline</div></div>
-        <div class="stat"><div class="stat-label">Last Backup</div><div class="stat-value">02:00</div><div class="stat-delta">วันนี้ · เสร็จเรียบร้อย</div></div>
-      </div>
-
-      <h3 class="section-h flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>Hardware Setup</h3>
-      <div class="grid grid-3 mb-4">
-        <div class="card">
-          <div class="card-header"><div class="card-title">Tablet POS</div></div>
-          <div class="card-body" style="font-size:0.85rem">
-            <div class="mb-2"><b>แนะนำ:</b> iPad 10 / Samsung Galaxy Tab A8</div>
-            <div class="mb-2"><b>หน้าจอ:</b> ≥ 10 นิ้ว · Multi-touch</div>
-            <div class="mb-2"><b>Browser:</b> Chrome 110+ / Safari 16+</div>
-            <div class="mb-3"><b>OS:</b> iPadOS 16+ / Android 12+</div>
-            <div class="alert alert-success" style="padding:0.6rem 0.75rem; font-size:0.75rem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>เป็น Web App — ไม่ต้องติดตั้งแอป</div>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-header"><div class="card-title">Receipt Printer</div><span class="badge badge-warning">2 Offline</span></div>
-          <div class="card-body" style="font-size:0.85rem">
-            <div class="mb-2"><b>แนะนำ:</b> Epson TM-m30III / Star mC-Print3</div>
-            <div class="mb-2"><b>Protocol:</b> ESC/POS over LAN/WiFi</div>
-            <div class="mb-2"><b>กระดาษ:</b> 80mm · Thermal</div>
-            <div class="mb-3"><b>ราคา:</b> ฿3,000 - ฿5,000 / เครื่อง</div>
-            <button class="btn btn-outline btn-sm w-full">ดู Network Status →</button>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-header"><div class="card-title">Cash Drawer</div></div>
-          <div class="card-body" style="font-size:0.85rem">
-            <div class="mb-2"><b>เชื่อมต่อ:</b> ผ่าน Printer (RJ-11)</div>
-            <div class="mb-2"><b>เปิด:</b> Auto เมื่อรับเงินสด</div>
-            <div class="mb-2"><b>Manual open:</b> ต้องใส่เหตุผล (No-Sale tracking)</div>
-            <div class="mb-3"><b>ราคา:</b> ฿1,500 / เครื่อง</div>
-          </div>
-        </div>
-      </div>
-
-      <h3 class="section-h flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.93-8.57 7 7 0 1 0-12.57 4.07A4 4 0 0 0 6 22h11.5"/></svg>Cloud Infrastructure</h3>
-      <div class="grid grid-2 mb-4">
-        <div class="card">
-          <div class="card-header"><div class="card-title">Hosting & Database</div></div>
-          <div class="card-body" style="font-size:0.85rem">
-            <div class="flex justify-between mb-2"><span><b>Vercel Pro</b> · Frontend Hosting</span><span class="status-pill online">Healthy</span></div>
-            <div class="flex justify-between mb-2"><span><b>Supabase Pro</b> · DB + Auth + Realtime</span><span class="status-pill online">Healthy</span></div>
-            <div class="flex justify-between mb-2"><span><b>Supabase Storage</b> · Files</span><span class="status-pill online">Healthy</span></div>
-            <div class="flex justify-between mb-2"><span>การใช้งาน DB</span><b>42 GB / 100 GB</b></div>
-            <div class="flex justify-between mb-2"><span>Bandwidth/เดือน</span><b>180 GB / 250 GB</b></div>
-            <div class="flex justify-between"><span>Realtime Concurrent</span><b>108 / 300 users</b></div>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-header"><div class="card-title">Backup & Recovery</div></div>
-          <div class="card-body" style="font-size:0.85rem">
-            <div class="flex justify-between mb-2"><span>Backup ล่าสุด</span><b style="display:inline-flex; align-items:center; gap:0.3rem">วันนี้ 02:00 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--success)"><polyline points="20 6 9 17 4 12"/></svg></b></div>
-            <div class="flex justify-between mb-2"><span>Retention</span><b>30 วัน + Point-in-time</b></div>
-            <div class="flex justify-between mb-2"><span>RTO (เวลา restore)</span><b>< 1 ชม.</b></div>
-            <div class="flex justify-between mb-2"><span>RPO (data loss tolerance)</span><b>≤ 5 นาที</b></div>
-            <div class="flex justify-between mb-2"><span>Disaster Recovery</span><b>Multi-region</b></div>
-            <div class="alert alert-success" style="font-size:0.75rem; padding:0.6rem 0.75rem; margin-top:0.5rem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>การ Backup รายวันทำงานปกติ 30 วันติดต่อกัน</div>
-          </div>
-        </div>
-      </div>
-
-      <h3 class="section-h flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6"/><path d="M15 2v6"/><path d="M12 17v5"/><path d="M5 8h14a2 2 0 0 1 2 2v2a7 7 0 0 1-14 0v-2a2 2 0 0 1 2-2z"/></svg>External API Integrations</h3>
-      <div class="grid grid-4">
-        <div class="card card-pad">
-          <div class="flex items-center gap-2 mb-2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary)"><rect width="7" height="7" x="3" y="3"/><rect width="7" height="7" x="14" y="3"/><rect width="7" height="7" x="14" y="14"/><rect width="7" height="7" x="3" y="14"/></svg><b>PromptPay QR</b></div>
-          <div class="text-xs text-muted mb-2">รับเงินผ่าน QR Code</div>
-          <div class="flex justify-between"><span class="status-pill online">Connected</span><span class="text-xs">฿4.27M เดือนนี้</span></div>
-        </div>
-        <div class="card card-pad">
-          <div class="flex items-center gap-2 mb-2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary)"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><b>Payment Gateway</b></div>
-          <div class="text-xs text-muted mb-2">บัตรเครดิต/เดบิต · 2C2P</div>
-          <div class="flex justify-between"><span class="status-pill online">Connected</span><span class="text-xs">฿1.84M เดือนนี้</span></div>
-        </div>
-        <div class="card card-pad">
-          <div class="flex items-center gap-2 mb-2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary)"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-10 5L2 7"/></svg><b>Email Service</b></div>
-          <div class="text-xs text-muted mb-2">Resend · Invoice + Report</div>
-          <div class="flex justify-between"><span class="status-pill online">Connected</span><span class="text-xs">2,418 / 50K</span></div>
-        </div>
-        <div class="card card-pad">
-          <div class="flex items-center gap-2 mb-2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary)"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg><b>Google Maps API</b></div>
-          <div class="text-xs text-muted mb-2">Heatmap · Branch picker</div>
-          <div class="flex justify-between"><span class="status-pill online">Connected</span><span class="text-xs">฿6,000/ปี</span></div>
-        </div>
-        <div class="card card-pad">
-          <div class="flex items-center gap-2 mb-2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary)"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg><b>POS Printer API</b></div>
-          <div class="text-xs text-muted mb-2">ESC/POS Network</div>
-          <div class="flex justify-between"><span class="status-pill warn">2 offline</span><span class="text-xs">26/28 OK</span></div>
-        </div>
-        <div class="card card-pad">
-          <div class="flex items-center gap-2 mb-2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary)"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b>Push Notification</b></div>
-          <div class="text-xs text-muted mb-2">Web Push + In-app</div>
-          <div class="flex justify-between"><span class="status-pill online">Connected</span><span class="text-xs">1,284 อัปเดต</span></div>
-        </div>
-
-        <div class="card card-pad">
-          <div class="flex items-center gap-2 mb-2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary)"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg><b>Accounting Sync</b></div>
-          <div class="text-xs text-muted mb-2">Express + FlowAccount</div>
-          <div class="flex justify-between"><span class="status-pill online">Connected</span><span class="text-xs">Sync รายวัน</span></div>
-        </div>
-      </div>
-    </section>
 
   </main>
 </div>

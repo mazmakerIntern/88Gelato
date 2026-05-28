@@ -274,7 +274,7 @@
             <!-- Action buttons -->
             <div style="display:flex; gap:0.5rem; margin-top:0.75rem">
               <button class="btn btn-default btn-lg" id="add-to-cart-btn" style="flex:1" onclick="addToCart()">
-                <i class="fi fi-rr-plus" style="font-size:18px"></i> เพิ่มเข้าตะกร้า
+                <span style="font-size:18px; font-weight:700">฿</span> เพิ่มลงบิล
               </button>
               <button class="btn btn-outline btn-lg" onclick="resetOrder()" style="min-width:88px">
                 รีเซ็ต
@@ -349,22 +349,13 @@
             <!-- Items will be loaded by switchBill() -->
           </div>
 
-          <!-- Discount toolbar -->
-          <div style="padding:0.3rem 1.25rem; display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--border); min-height:36px; background:var(--card)">
-            <span id="discount-status" style="font-size:0.74rem; color:var(--muted-foreground)">ไม่มีส่วนลดพิเศษ</span>
-            <button class="btn btn-ghost btn-sm" onclick="openDiscountModal()" style="gap:0.3rem; font-size:0.78rem; height:28px; padding:0 0.6rem">
-              <i class="fi fi-rr-badge-percent" style="font-size:13px"></i>
-              ส่วนลด
-            </button>
-          </div>
-
           <div class="cart-summary" id="cart-summary">
             <!-- Summary will be loaded by switchBill() -->
           </div>
 
           <div class="pay-methods">
             <button class="pay-method" onclick="App.openModal('modal-pay')">
-              <i class="fi fi-rr-dollar"></i>
+              <span style="font-size:24px; font-weight:700; line-height:1">฿</span>
               เงินสด
             </button>
             <button class="pay-method">
@@ -386,7 +377,7 @@
               <i class="fi fi-rr-cross" style="font-size:14px"></i>
               ขอ Void
             </button>
-            <button class="btn btn-destructive btn-sm" style="flex:1.5">รับชำระ</button>
+            <button class="btn btn-default btn-sm" style="flex:1.5">รับชำระ</button>
           </div>
         </div>
 
@@ -551,7 +542,6 @@
               <i class="fi fi-rr-download" style="font-size:16px"></i>
               ดาวน์โหลด PDF
             </button>
-            <button class="btn btn-default" onclick="App.openModal('modal-menu-req')">+ ขอแก้เมนู (ส่ง Branch FM)</button>
           </div>
         </div>
 
@@ -559,7 +549,7 @@
           <i class="fi fi-rr-info" style="font-size:20px"></i>
           <div>
             <strong>เมนูจาก HQ · อัปเดตล่าสุด 23 พ.ค. 2569</strong>
-            ราคา/ขนาด/Topping ทั้งหมดถูกกำหนดโดย HQ — หากต้องการเปลี่ยน ให้ส่งคำขอผ่านปุ่ม "ขอแก้เมนู" · Branch FM จะพิจารณาและส่งต่อ HQ
+            ราคา/ขนาด/Topping ทั้งหมดถูกกำหนดโดย HQ
           </div>
         </div>
 
@@ -637,7 +627,7 @@
               เปิดกะใหม่ (Demo)
             </button>
             <button class="btn btn-outline">ประวัติกะของฉัน</button>
-            <button class="btn btn-destructive">ปิดกะตอนนี้</button>
+            <button class="btn btn-default">ปิดกะตอนนี้</button>
           </div>
         </div>
 
@@ -786,7 +776,7 @@
     </div>
     <div class="modal-footer">
       <button class="btn btn-ghost" data-modal-close>ยกเลิก</button>
-      <button class="btn btn-destructive">ส่งคำขอ Void</button>
+      <button class="btn btn-default">ส่งคำขอ Void</button>
     </div>
   </div>
 </div>
@@ -881,53 +871,6 @@
   </div>
 </div>
 
-<!-- Menu Change Request Modal (Cashier → Branch FM) -->
-<div class="modal-backdrop hidden" id="modal-menu-req">
-  <div class="modal" style="max-width:520px">
-    <div class="modal-header">
-      <div>
-        <h3>ขอแก้ไขเมนู</h3>
-        <div class="text-xs text-muted">คำขอจะส่งให้ <b>Branch FM</b> พิจารณาก่อน — หากเห็นด้วยจะส่งต่อให้ HQ</div>
-      </div>
-    </div>
-    <div class="modal-body" style="display:flex; flex-direction:column; gap:0.85rem">
-      <div class="input-group">
-        <label>ประเภทคำขอ <span style="color:var(--destructive)">*</span></label>
-        <select class="select">
-          <option>เพิ่มเมนูใหม่ / Topping ใหม่</option>
-          <option>นำรายการออกจากเมนู</option>
-          <option>ขอเปลี่ยนราคา</option>
-          <option>ขอเปลี่ยนชื่อ / คำอธิบาย</option>
-          <option>อื่นๆ</option>
-        </select>
-      </div>
-      <div class="input-group">
-        <label>รายการที่ต้องการแก้ไข <span style="color:var(--destructive)">*</span></label>
-        <input class="input" placeholder="เช่น เพิ่ม Pistachio รสใหม่ ฿89/ลูก, เพิ่ม Mochi Topping ฿25" />
-      </div>
-      <div class="input-group">
-        <label>เหตุผล / ข้อมูลสนับสนุน <span style="color:var(--destructive)">*</span></label>
-        <textarea class="textarea" rows="3" placeholder="เช่น ลูกค้าถามถึงบ่อยมาก ประมาณ 5-10 คน/วัน, ร้านใกล้เคียงขายและขายดี..."></textarea>
-      </div>
-      <div class="alert alert-info" style="font-size:0.79rem; padding:0.6rem 0.75rem">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-        <div>
-          <b>ขั้นตอน:</b> Cashier ส่งคำขอ
-          → Branch FM พิจารณา
-          → (ถ้าเห็นด้วย) ส่งต่อ HQ พร้อมความเห็น
-          → HQ อนุมัติ/ปฏิเสธ และแจ้งกลับทุกระดับ
-        </div>
-      </div>
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-ghost" data-modal-close>ยกเลิก</button>
-      <button class="btn btn-default" onclick="App.closeModal('modal-menu-req'); showToast('✓ ส่งคำขอให้ Branch FM แล้ว · รอการพิจารณา')">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
-        ส่งให้ Branch FM
-      </button>
-    </div>
-  </div>
-</div>
 
 <!-- Split Bill Modal -->
 <div class="modal-backdrop hidden" id="modal-split">
@@ -992,89 +935,8 @@
   </div>
 </div>
 
-<!-- Discount modal -->
-<div class="modal-backdrop hidden" id="modal-discount">
-  <div class="modal" style="max-width:400px">
-    <div class="modal-header">
-      <div>
-        <h3>เพิ่มส่วนลดพิเศษ</h3>
-        <div class="text-xs text-muted">ส่วนลดเกิน 10% ต้องรออนุมัติ Branch Manager</div>
-      </div>
-    </div>
-    <div class="modal-body">
-      <div class="tabs" style="margin-bottom:1rem">
-        <button class="tab active" id="disc-tab-pct" onclick="switchDiscType('pct')">เปอร์เซ็นต์ (%)</button>
-        <button class="tab" id="disc-tab-amt" onclick="switchDiscType('amt')">จำนวนเงิน (฿)</button>
-      </div>
-      <div id="disc-wrap-pct">
-        <div class="input-group mb-2">
-          <label>ส่วนลด (%)</label>
-          <input class="input" id="disc-pct" type="number" min="0" max="100" step="0.5" placeholder="เช่น 5" oninput="calcDiscPreview()" style="font-size:1.1rem; height:44px" />
-          <div class="hint">≤ 10% ใช้ได้เลย · > 10% ต้องขออนุมัติ Branch Manager</div>
-        </div>
-        <div class="flex gap-2 mt-1" style="flex-wrap:wrap; margin-bottom:0.5rem">
-          <button class="btn btn-outline btn-sm" onclick="setDiscPct(5)">5%</button>
-          <button class="btn btn-outline btn-sm" onclick="setDiscPct(10)">10% (สูงสุด)</button>
-          <button class="btn btn-outline btn-sm" onclick="setDiscPct(15)">15%</button>
-          <button class="btn btn-outline btn-sm" onclick="setDiscPct(20)">20%</button>
-        </div>
-      </div>
-      <div id="disc-wrap-amt" style="display:none">
-        <div class="input-group mb-3">
-          <label>ส่วนลด (฿)</label>
-          <input class="input" id="disc-amt" type="number" min="0" placeholder="เช่น 50" oninput="calcDiscPreview()" style="font-size:1.1rem; height:44px" />
-        </div>
-      </div>
-      <div id="disc-preview" style="display:none; background:var(--muted); border-radius:var(--radius); padding:0.75rem; font-size:0.83rem; margin-top:0.5rem"></div>
-      <div id="disc-warn" class="alert alert-warning mt-3" style="display:none">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/></svg>
-        <div>ส่วนลดเกิน 10% — ต้องรออนุมัติจาก <b>Branch Manager</b> ก่อนจึงจะมีผล</div>
-      </div>
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-ghost" data-modal-close>ยกเลิก</button>
-      <button class="btn btn-warning" id="disc-btn-request" style="display:none; background:var(--warning-bg); color:oklch(0.45 0.16 60); border:1px solid oklch(0.65 0.16 60 / 0.4)" onclick="openDiscountApprovalModal()">
-        <i class="fi fi-rr-send" style="font-size:13px"></i>
-        ขออนุมัติ Branch
-      </button>
-      <button class="btn btn-default" id="disc-btn-apply" onclick="applyDiscount()">ใช้ส่วนลด</button>
-    </div>
-  </div>
 </div>
 
-<!-- Discount approval modal -->
-<div class="modal-backdrop hidden" id="modal-discount-approval">
-  <div class="modal" style="max-width:440px">
-    <div class="modal-header">
-      <div>
-        <h3>ขออนุมัติส่วนลด — Branch Manager</h3>
-        <div class="text-xs text-muted">ส่วนลดจะมีผลเมื่อ Branch Manager อนุมัติแล้วเท่านั้น</div>
-      </div>
-    </div>
-    <div class="modal-body">
-      <div id="disc-approval-detail" style="background:var(--muted); border-radius:var(--radius); padding:0.85rem 1rem; margin-bottom:1rem; font-size:0.84rem"></div>
-      <div class="input-group mb-3">
-        <label>เหตุผลที่ขอส่วนลด <span style="color:var(--destructive)">*</span></label>
-        <textarea class="textarea" id="disc-approval-reason" rows="2" placeholder="เช่น ลูกค้า VIP, สินค้ามีตำหนิ, ลูกค้าร้องเรียน..."></textarea>
-      </div>
-      <div class="alert alert-info" style="font-size:0.78rem; padding:0.6rem 0.75rem">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-        <div>ระบบจะแจ้ง Branch Manager ทันที · บิลจะแสดง "รออนุมัติ" ระหว่างนี้ · <b>Demo:</b> กด "อนุมัติ (จำลอง)" เพื่อทดสอบ</div>
-      </div>
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-ghost" data-modal-close>ยกเลิก</button>
-      <button class="btn btn-outline" onclick="simulateBranchApproval()" style="border-color:var(--success); color:var(--success)">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-        อนุมัติ (จำลอง)
-      </button>
-      <button class="btn btn-default" onclick="sendDiscountRequest()">
-        <i class="fi fi-rr-send" style="font-size:13px"></i>
-        ส่งคำขออนุมัติ
-      </button>
-    </div>
-  </div>
-</div>
 
 <script src="assets/app.js"></script>
 <script>
@@ -1125,9 +987,9 @@
     if (!btn) return;
     const p = calcOrderPrice();
     if (p) {
-      btn.innerHTML = `<i class="fi fi-rr-plus" style="font-size:18px"></i> เพิ่มเข้าตะกร้า &nbsp;<strong>฿${p.total}</strong>`;
+      btn.innerHTML = `<span style="font-size:18px; font-weight:700">฿</span> เพิ่มลงบิล &nbsp;<strong>฿${p.total}</strong>`;
     } else {
-      btn.innerHTML = `<i class="fi fi-rr-plus" style="font-size:18px"></i> เพิ่มเข้าตะกร้า`;
+      btn.innerHTML = `<span style="font-size:18px; font-weight:700">฿</span> เพิ่มลงบิล`;
     }
   }
 
@@ -1403,8 +1265,7 @@
         { name: '1 Scoop Cone', detail: 'Lemon Sorbet<br>+ Cone (ฟรี)', qty: 1, price: 89 },
         { name: 'Pint 500g', detail: 'Matcha · Strawberry · Mango · Coconut<br>+ Cone · + Brownie · + Caramel', qty: 1, price: 350, discount: 40, originalPrice: 390, promoName: 'Family Pack' }
       ],
-      subtotal: 1035, discount: 40, vat: 69.65, total: 1064.65,
-      manualDiscount: 0, manualDiscountPct: 0, manualDiscountStatus: null
+      subtotal: 1035, discount: 40, vat: 69.65, total: 1064.65
     },
     'B-20260526-015': {
       table: 'โต๊ะ 7', time: '14:45',
@@ -1412,8 +1273,7 @@
         { name: '1 Scoop Cone', detail: 'Mango Sorbet<br>+ Cone (ฟรี)', qty: 1, price: 89 },
         { name: '2 Scoop Cup', detail: 'Strawberry · Vanilla Bean<br>+ Cone · + Caramel', qty: 1, price: 169 }
       ],
-      subtotal: 258, discount: 0, vat: 18.06, total: 276.06,
-      manualDiscount: 0, manualDiscountPct: 0, manualDiscountStatus: null
+      subtotal: 258, discount: 0, vat: 18.06, total: 276.06
     }
   };
   let nextBillSeq = 16;
@@ -1449,31 +1309,13 @@
 
     const sum = document.getElementById('cart-summary');
     const promoDisc = b.discount || 0;
-    const manualDiscAmt = b.manualDiscount || 0;
-    const manualDiscPct = b.manualDiscountPct || 0;
-    const manualDiscStatus = b.manualDiscountStatus || null;
-    const appliedManual = manualDiscStatus === 'applied' ? manualDiscAmt : 0;
-    const vatBase = Math.max(0, b.subtotal - promoDisc - appliedManual);
+    const vatBase = Math.max(0, b.subtotal - promoDisc);
     const vat = Math.round(vatBase * 0.07 * 100) / 100;
     const displayTotal = Math.round((vatBase + vat) * 100) / 100;
-
-    const statusEl = document.getElementById('discount-status');
-    if (statusEl) {
-      if (manualDiscStatus === 'applied') {
-        statusEl.innerHTML = `<span style="font-size:0.74rem; color:oklch(0.4 0.18 145); font-weight:600; display:flex; align-items:center; gap:0.25rem"><i class="fi fi-rr-check" style="font-size:10px"></i> ส่วนลด ${manualDiscPct}% (−฿${manualDiscAmt.toLocaleString()})</span>`;
-      } else if (manualDiscStatus === 'pending') {
-        statusEl.innerHTML = `<span style="font-size:0.74rem; color:oklch(0.45 0.16 60); display:flex; align-items:center; gap:0.25rem"><i class="fi fi-rr-clock" style="font-size:10px"></i> รออนุมัติส่วนลด ${manualDiscPct}%</span>`;
-      } else {
-        statusEl.style.cssText = 'font-size:0.74rem; color:var(--muted-foreground)';
-        statusEl.textContent = 'ไม่มีส่วนลดพิเศษ';
-      }
-    }
 
     sum.innerHTML = `
       <div class="cart-row"><span>ยอดรวมก่อนส่วนลด</span><span>฿${b.subtotal.toLocaleString()}</span></div>
       ${promoDisc ? `<div class="cart-row"><span>ส่วนลด Set Promo</span><span style="color:oklch(0.4 0.18 145)">−฿${promoDisc}</span></div>` : ''}
-      ${manualDiscStatus === 'applied' ? `<div class="cart-row" style="color:oklch(0.4 0.18 145)"><span style="display:flex;align-items:center;gap:0.3rem"><i class="fi fi-rr-badge-percent" style="font-size:11px"></i> ส่วนลดพิเศษ (${manualDiscPct}%)</span><span>−฿${manualDiscAmt.toLocaleString()}</span></div>` : ''}
-      ${manualDiscStatus === 'pending' ? `<div class="cart-row" style="color:oklch(0.45 0.16 60)"><span>ส่วนลด ${manualDiscPct}% (รออนุมัติ)</span><span>−฿${manualDiscAmt.toLocaleString()}</span></div>` : ''}
       <div class="cart-row"><span>VAT 7%</span><span>฿${vat.toFixed(2)}</span></div>
       <div class="cart-total"><span>ยอดสุทธิ</span><span>฿${displayTotal.toFixed(2)}</span></div>
     `;
@@ -1508,8 +1350,7 @@
     const time = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
     bills[billId] = {
       table: 'โต๊ะใหม่', time,
-      items: [], subtotal: 0, discount: 0, vat: 0, total: 0,
-      manualDiscount: 0, manualDiscountPct: 0, manualDiscountStatus: null
+      items: [], subtotal: 0, discount: 0, vat: 0, total: 0
     };
     // add tab
     const bar = document.getElementById('open-bills-bar');
@@ -1779,151 +1620,6 @@
     setTimeout(ci_openModal, 400);
   }
 
-  // ============ Discount Logic ============
-  let discType = 'pct';
-  let pendingDisc = { pct: 0, amt: 0 };
-
-  function openDiscountModal() {
-    const activeId = document.querySelector('.bill-tab.active')?.dataset.bill;
-    if (!activeId || !bills[activeId]) { showToast('ไม่มีบิลที่เปิดอยู่'); return; }
-    if (!bills[activeId].items.length) { showToast('ยังไม่มีรายการในบิล'); return; }
-    switchDiscType('pct');
-    const existing = bills[activeId].manualDiscountPct;
-    document.getElementById('disc-pct').value = existing || '';
-    document.getElementById('disc-amt').value = '';
-    calcDiscPreview();
-    App.openModal('modal-discount');
-  }
-
-  function switchDiscType(type) {
-    discType = type;
-    document.getElementById('disc-tab-pct').classList.toggle('active', type === 'pct');
-    document.getElementById('disc-tab-amt').classList.toggle('active', type === 'amt');
-    document.getElementById('disc-wrap-pct').style.display = type === 'pct' ? '' : 'none';
-    document.getElementById('disc-wrap-amt').style.display = type === 'amt' ? '' : 'none';
-    calcDiscPreview();
-  }
-
-  function setDiscPct(pct) {
-    document.getElementById('disc-pct').value = pct;
-    calcDiscPreview();
-  }
-
-  function calcDiscPreview() {
-    const activeId = document.querySelector('.bill-tab.active')?.dataset.bill;
-    if (!activeId || !bills[activeId]) return;
-    const subtotal = bills[activeId].subtotal;
-    let pct = 0, amt = 0;
-    if (discType === 'pct') {
-      pct = parseFloat(document.getElementById('disc-pct').value) || 0;
-      amt = Math.round(subtotal * pct / 100 * 100) / 100;
-    } else {
-      amt = parseFloat(document.getElementById('disc-amt').value) || 0;
-      pct = subtotal > 0 ? Math.round(amt / subtotal * 1000) / 10 : 0;
-    }
-    pendingDisc = { pct, amt };
-    const previewEl = document.getElementById('disc-preview');
-    const warnEl = document.getElementById('disc-warn');
-    const btnApply = document.getElementById('disc-btn-apply');
-    const btnRequest = document.getElementById('disc-btn-request');
-    if (!amt && !pct) {
-      previewEl.style.display = 'none';
-      warnEl.style.display = 'none';
-      btnApply.style.display = '';
-      btnRequest.style.display = 'none';
-      return;
-    }
-    const newSub = Math.max(0, subtotal - amt);
-    previewEl.style.display = 'block';
-    previewEl.innerHTML = `
-      <div style="display:flex;justify-content:space-between;margin-bottom:0.3rem">
-        <span style="color:var(--muted-foreground)">ยอดก่อนส่วนลด</span><span>฿${subtotal.toLocaleString()}</span>
-      </div>
-      <div style="display:flex;justify-content:space-between;margin-bottom:0.3rem;color:oklch(0.4 0.18 145)">
-        <span>ส่วนลด ${pct}%</span><span>−฿${amt.toLocaleString()}</span>
-      </div>
-      <div style="display:flex;justify-content:space-between;font-weight:700;border-top:1px solid var(--border);padding-top:0.3rem">
-        <span>ยอดหลังส่วนลด</span><span style="color:var(--primary)">฿${newSub.toLocaleString()}</span>
-      </div>`;
-    const needsApproval = pct > 10;
-    warnEl.style.display = needsApproval ? 'flex' : 'none';
-    btnApply.style.display = needsApproval ? 'none' : '';
-    btnRequest.style.display = needsApproval ? '' : 'none';
-  }
-
-  function applyDiscount() {
-    const activeId = document.querySelector('.bill-tab.active')?.dataset.bill;
-    if (!activeId) return;
-    const { pct, amt } = pendingDisc;
-    if (!amt && !pct) { showToast('กรุณาระบุส่วนลด'); return; }
-    if (pct > 10) { showToast('ส่วนลดเกิน 10% ต้องขออนุมัติ'); return; }
-    bills[activeId].manualDiscount = amt;
-    bills[activeId].manualDiscountPct = pct;
-    bills[activeId].manualDiscountStatus = 'applied';
-    App.closeModal('modal-discount');
-    renderCart(activeId);
-    showToast(`✓ ใช้ส่วนลด ${pct}% (−฿${amt.toLocaleString()}) แล้ว`);
-  }
-
-  function openDiscountApprovalModal() {
-    const activeId = document.querySelector('.bill-tab.active')?.dataset.bill;
-    const b = bills[activeId];
-    const { pct, amt } = pendingDisc;
-    document.getElementById('disc-approval-detail').innerHTML = `
-      <div style="display:flex;justify-content:space-between;margin-bottom:0.35rem">
-        <span style="color:var(--muted-foreground)">บิล</span><b>${activeId.split('-').pop()}</b>
-      </div>
-      <div style="display:flex;justify-content:space-between;margin-bottom:0.35rem">
-        <span style="color:var(--muted-foreground)">ส่วนลดที่ขอ</span>
-        <b style="color:var(--destructive)">${pct}% (−฿${amt.toLocaleString()})</b>
-      </div>
-      <div style="display:flex;justify-content:space-between">
-        <span style="color:var(--muted-foreground)">ยอดหลังส่วนลด (ก่อน VAT)</span>
-        <b style="color:var(--primary)">฿${Math.max(0, b.subtotal - amt).toLocaleString()}</b>
-      </div>`;
-    document.getElementById('disc-approval-reason').value = '';
-    App.openModal('modal-discount-approval');
-  }
-
-  function sendDiscountRequest() {
-    const reason = document.getElementById('disc-approval-reason').value.trim();
-    if (!reason) { alert('กรุณาระบุเหตุผล'); return; }
-    const activeId = document.querySelector('.bill-tab.active')?.dataset.bill;
-    const { pct, amt } = pendingDisc;
-    bills[activeId].manualDiscount = amt;
-    bills[activeId].manualDiscountPct = pct;
-    bills[activeId].manualDiscountStatus = 'pending';
-    App.closeModal('modal-discount-approval');
-    App.closeModal('modal-discount');
-    renderCart(activeId);
-    showToast(`ส่งคำขอส่วนลด ${pct}% ให้ Branch Manager แล้ว · รออนุมัติ`);
-  }
-
-  function simulateBranchApproval() {
-    const activeId = document.querySelector('.bill-tab.active')?.dataset.bill;
-    if (!activeId || !bills[activeId]) return;
-    const b = bills[activeId];
-    if (b.manualDiscountStatus !== 'applied') {
-      if (pendingDisc.amt) {
-        b.manualDiscount = pendingDisc.amt;
-        b.manualDiscountPct = pendingDisc.pct;
-      }
-      b.manualDiscountStatus = 'applied';
-    }
-    App.closeModal('modal-discount-approval');
-    App.closeModal('modal-discount');
-    renderCart(activeId);
-    showToast(`✓ Branch Manager อนุมัติส่วนลด ${b.manualDiscountPct}% แล้ว`);
-  }
-
-  window.openDiscountModal = openDiscountModal;
-  window.switchDiscType = switchDiscType;
-  window.setDiscPct = setDiscPct;
-  window.calcDiscPreview = calcDiscPreview;
-  window.applyDiscount = applyDiscount;
-  window.openDiscountApprovalModal = openDiscountApprovalModal;
-  window.sendDiscountRequest = sendDiscountRequest;
-  window.simulateBranchApproval = simulateBranchApproval;
 
   // Initial render (default bill)
   renderCart('B-20260526-014');

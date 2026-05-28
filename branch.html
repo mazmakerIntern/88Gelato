@@ -47,7 +47,7 @@
       <a class="nav-item" href="#approval" data-module-link="approval" data-title="Approval Queue">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
         อนุมัติคำขอ
-        <span class="nav-badge">6</span>
+        <span class="nav-badge">4</span>
       </a>
     </div>
 
@@ -94,13 +94,13 @@
     <div style="position:relative" id="bell-wrap">
       <button class="btn btn-ghost btn-icon btn-sm" title="แจ้งเตือน" onclick="toggleBellDropdown()" style="position:relative">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-        <span id="bell-badge" style="position:absolute;top:2px;right:2px;min-width:16px;height:16px;background:var(--destructive);color:#fff;border-radius:999px;font-size:0.6rem;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 3px;pointer-events:none">12</span>
+        <span id="bell-badge" style="position:absolute;top:2px;right:2px;min-width:16px;height:16px;background:var(--destructive);color:#fff;border-radius:999px;font-size:0.6rem;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 3px;pointer-events:none">10</span>
       </button>
       <div id="bell-dropdown" style="display:none;position:absolute;right:0;top:calc(100% + 8px);width:360px;background:var(--background);border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.12);z-index:300">
         <!-- Header -->
         <div style="padding:0.65rem 1rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
           <b style="font-size:0.88rem">การแจ้งเตือน</b>
-          <span class="text-xs text-muted">12 รายการ</span>
+          <span class="text-xs text-muted">10 รายการ</span>
         </div>
 
         <div style="max-height:440px;overflow-y:auto">
@@ -186,25 +186,7 @@
           <div style="padding:0.4rem 1rem;background:var(--muted);display:flex;align-items:center;gap:0.5rem">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
             <span style="font-size:0.72rem;font-weight:600;letter-spacing:0.03em;color:var(--muted-foreground)">อนุมัติคำขอ</span>
-            <span class="badge badge-destructive" style="font-size:0.6rem;padding:1px 5px;margin-left:auto">6 รอดำเนินการ</span>
-          </div>
-
-          <div style="padding:0.7rem 1rem;border-bottom:1px solid var(--border);cursor:pointer" onmouseenter="this.style.background='var(--muted)'" onmouseleave="this.style.background=''" onclick="navigateToApproval()">
-            <div style="display:flex;align-items:center;gap:0.4rem;margin-bottom:0.2rem">
-              <span class="badge badge-destructive" style="font-size:0.6rem;padding:1px 5px;flex-shrink:0">ใหม่ · ขอแก้เมนู</span>
-              <span style="font-size:0.82rem;font-weight:600">เพิ่ม Mochi ใน Topping</span>
-              <span class="text-xs text-muted" style="margin-left:auto">14:35</span>
-            </div>
-            <div class="text-xs text-muted">นภัสสร ก. (Cashier 4012)</div>
-          </div>
-
-          <div style="padding:0.7rem 1rem;border-bottom:1px solid var(--border);cursor:pointer" onmouseenter="this.style.background='var(--muted)'" onmouseleave="this.style.background=''" onclick="navigateToApproval()">
-            <div style="display:flex;align-items:center;gap:0.4rem;margin-bottom:0.2rem">
-              <span class="badge badge-warning" style="font-size:0.6rem;padding:1px 5px;flex-shrink:0">Discount</span>
-              <span style="font-size:0.82rem;font-weight:600">ส่วนลดพิเศษ 30%: บิลกำลังเปิด</span>
-              <span class="text-xs text-muted" style="margin-left:auto">14:30</span>
-            </div>
-            <div class="text-xs text-muted">นภัสสร ก. · 2x Family Pack ฿858</div>
+            <span class="badge badge-destructive" style="font-size:0.6rem;padding:1px 5px;margin-left:auto">4 รอดำเนินการ</span>
           </div>
 
           <div style="padding:0.7rem 1rem;border-bottom:1px solid var(--border);cursor:pointer" onmouseenter="this.style.background='var(--muted)'" onmouseleave="this.style.background=''" onclick="navigateToApproval()">
@@ -217,7 +199,7 @@
           </div>
 
           <div style="padding:0.7rem 1rem;cursor:pointer" onmouseenter="this.style.background='var(--muted)'" onmouseleave="this.style.background=''" onclick="navigateToApproval()">
-            <div class="text-xs text-muted" style="text-align:center">และอีก 3 รายการ (Refund × 2, Void × 1) →</div>
+            <div class="text-xs text-muted" style="text-align:center">และอีก 1 รายการ (Void × 1) →</div>
           </div>
 
         </div><!-- /scroll -->
@@ -482,7 +464,7 @@
       <div class="page-header">
         <div>
           <h2>จัดการพนักงาน</h2>
-          <p>ดูแลพนักงานในสาขา + จัดตารางกะ + ดูยอดต่อพนักงาน + Peak Time</p>
+          <p>ดูแลพนักงานในสาขา + ตารางกะรายสัปดาห์ + ดูยอดต่อพนักงาน</p>
         </div>
         <div class="flex gap-2">
           <button class="btn btn-outline" onclick="App.openModal('modal-shift-schedule')">จัดตารางกะ</button>
@@ -524,192 +506,100 @@
 
         <div class="card">
           <div class="card-header">
-            <div class="card-title">Peak Time Heatmap</div>
+            <div>
+              <div class="card-title">ตารางกะสัปดาห์นี้</div>
+              <div class="text-xs text-muted">26 พ.ค. – 1 มิ.ย. 2569</div>
+            </div>
             <div class="flex gap-2 items-center">
-              <span class="badge badge-ghost">7 วัน · 10:00-22:00</span>
-              <button class="btn btn-ghost btn-sm">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                Export
-              </button>
+              <button class="btn btn-ghost btn-sm" style="padding:0 0.5rem">‹</button>
+              <button class="btn btn-ghost btn-sm" style="padding:0 0.5rem">›</button>
+              <button class="btn btn-outline btn-sm" onclick="App.openModal('modal-shift-schedule')">แก้ไขกะ</button>
             </div>
           </div>
-          <div class="card-body">
-            <div class="heatmap-v2" aria-label="Peak Time Heatmap แสดงยอดขายแยกตามวัน-ชั่วโมง">
-              <!-- Header: hour labels -->
-              <div class="hm-corner">ช.ม. →</div>
-              <div class="hm-hour">10</div><div class="hm-hour">11</div><div class="hm-hour">12</div><div class="hm-hour">13</div><div class="hm-hour">14</div><div class="hm-hour">15</div><div class="hm-hour">16</div><div class="hm-hour">17</div><div class="hm-hour">18</div><div class="hm-hour">19</div><div class="hm-hour">20</div><div class="hm-hour">21</div><div class="hm-hour">22</div>
-              <div class="hm-hour" style="font-weight:700; color:var(--foreground)">รวม/วัน</div>
-
-              <!-- Monday -->
-              <div class="hm-day">จันทร์</div>
-              <div class="hm-cell l1" title="จ. 10:00 · ฿1.2K"></div>
-              <div class="hm-cell l1" title="จ. 11:00 · ฿1.5K"></div>
-              <div class="hm-cell l2" title="จ. 12:00 · ฿2.1K"></div>
-              <div class="hm-cell l2" title="จ. 13:00 · ฿2.3K"></div>
-              <div class="hm-cell l3" title="จ. 14:00 · ฿3.1K"></div>
-              <div class="hm-cell l3" title="จ. 15:00 · ฿3.0K"></div>
-              <div class="hm-cell l3" title="จ. 16:00 · ฿3.4K"></div>
-              <div class="hm-cell l4" title="จ. 17:00 · ฿4.2K"></div>
-              <div class="hm-cell l5" title="จ. 18:00 · ฿5.1K"></div>
-              <div class="hm-cell l4" title="จ. 19:00 · ฿4.3K"></div>
-              <div class="hm-cell l3" title="จ. 20:00 · ฿2.8K"></div>
-              <div class="hm-cell l2" title="จ. 21:00 · ฿1.9K"></div>
-              <div class="hm-cell l1" title="จ. 22:00 · ฿1.1K"></div>
-              <div class="hm-row-total">฿36K</div>
-
-              <!-- Tuesday -->
-              <div class="hm-day">อังคาร</div>
-              <div class="hm-cell l1" title="อ. 10:00 · ฿1.3K"></div>
-              <div class="hm-cell l2" title="อ. 11:00 · ฿1.8K"></div>
-              <div class="hm-cell l2" title="อ. 12:00 · ฿2.4K"></div>
-              <div class="hm-cell l3" title="อ. 13:00 · ฿2.9K"></div>
-              <div class="hm-cell l3" title="อ. 14:00 · ฿3.2K"></div>
-              <div class="hm-cell l3" title="อ. 15:00 · ฿3.4K"></div>
-              <div class="hm-cell l4" title="อ. 16:00 · ฿4.0K"></div>
-              <div class="hm-cell l4" title="อ. 17:00 · ฿4.4K"></div>
-              <div class="hm-cell l5" title="อ. 18:00 · ฿5.3K"></div>
-              <div class="hm-cell l4" title="อ. 19:00 · ฿4.5K"></div>
-              <div class="hm-cell l3" title="อ. 20:00 · ฿3.0K"></div>
-              <div class="hm-cell l2" title="อ. 21:00 · ฿2.0K"></div>
-              <div class="hm-cell l2" title="อ. 22:00 · ฿1.6K"></div>
-              <div class="hm-row-total">฿40K</div>
-
-              <!-- Wednesday -->
-              <div class="hm-day">พุธ</div>
-              <div class="hm-cell l1" title="พ. 10:00 · ฿1.2K"></div>
-              <div class="hm-cell l1" title="พ. 11:00 · ฿1.6K"></div>
-              <div class="hm-cell l2" title="พ. 12:00 · ฿2.3K"></div>
-              <div class="hm-cell l2" title="พ. 13:00 · ฿2.5K"></div>
-              <div class="hm-cell l3" title="พ. 14:00 · ฿3.0K"></div>
-              <div class="hm-cell l3" title="พ. 15:00 · ฿3.2K"></div>
-              <div class="hm-cell l4" title="พ. 16:00 · ฿3.9K"></div>
-              <div class="hm-cell l4" title="พ. 17:00 · ฿4.3K"></div>
-              <div class="hm-cell l5" title="พ. 18:00 · ฿5.0K"></div>
-              <div class="hm-cell l4" title="พ. 19:00 · ฿4.2K"></div>
-              <div class="hm-cell l3" title="พ. 20:00 · ฿2.9K"></div>
-              <div class="hm-cell l2" title="พ. 21:00 · ฿1.8K"></div>
-              <div class="hm-cell l2" title="พ. 22:00 · ฿1.5K"></div>
-              <div class="hm-row-total">฿38K</div>
-
-              <!-- Thursday -->
-              <div class="hm-day">พฤหัสฯ</div>
-              <div class="hm-cell l2" title="พฤ. 10:00 · ฿1.6K"></div>
-              <div class="hm-cell l2" title="พฤ. 11:00 · ฿1.9K"></div>
-              <div class="hm-cell l2" title="พฤ. 12:00 · ฿2.5K"></div>
-              <div class="hm-cell l3" title="พฤ. 13:00 · ฿2.8K"></div>
-              <div class="hm-cell l3" title="พฤ. 14:00 · ฿3.2K"></div>
-              <div class="hm-cell l3" title="พฤ. 15:00 · ฿3.5K"></div>
-              <div class="hm-cell l4" title="พฤ. 16:00 · ฿4.1K"></div>
-              <div class="hm-cell l5" title="พฤ. 17:00 · ฿4.7K"></div>
-              <div class="hm-cell l5" title="พฤ. 18:00 · ฿5.4K"></div>
-              <div class="hm-cell l4" title="พฤ. 19:00 · ฿4.6K"></div>
-              <div class="hm-cell l3" title="พฤ. 20:00 · ฿3.2K"></div>
-              <div class="hm-cell l2" title="พฤ. 21:00 · ฿2.1K"></div>
-              <div class="hm-cell l2" title="พฤ. 22:00 · ฿1.7K"></div>
-              <div class="hm-row-total">฿42K</div>
-
-              <!-- Friday -->
-              <div class="hm-day">ศุกร์</div>
-              <div class="hm-cell l2" title="ศ. 10:00 · ฿1.8K"></div>
-              <div class="hm-cell l2" title="ศ. 11:00 · ฿2.2K"></div>
-              <div class="hm-cell l3" title="ศ. 12:00 · ฿2.9K"></div>
-              <div class="hm-cell l3" title="ศ. 13:00 · ฿3.2K"></div>
-              <div class="hm-cell l3" title="ศ. 14:00 · ฿3.6K"></div>
-              <div class="hm-cell l4" title="ศ. 15:00 · ฿4.0K"></div>
-              <div class="hm-cell l4" title="ศ. 16:00 · ฿4.4K"></div>
-              <div class="hm-cell l5" title="ศ. 17:00 · ฿5.2K"></div>
-              <div class="hm-cell l5" title="ศ. 18:00 · ฿5.8K"></div>
-              <div class="hm-cell l5" title="ศ. 19:00 · ฿5.5K"></div>
-              <div class="hm-cell l4" title="ศ. 20:00 · ฿4.0K"></div>
-              <div class="hm-cell l3" title="ศ. 21:00 · ฿3.0K"></div>
-              <div class="hm-cell l2" title="ศ. 22:00 · ฿2.2K"></div>
-              <div class="hm-row-total">฿48K</div>
-
-              <!-- Saturday -->
-              <div class="hm-day weekend">เสาร์</div>
-              <div class="hm-cell l3" title="ส. 10:00 · ฿2.8K"></div>
-              <div class="hm-cell l3" title="ส. 11:00 · ฿3.2K"></div>
-              <div class="hm-cell l4" title="ส. 12:00 · ฿4.0K"></div>
-              <div class="hm-cell l4" title="ส. 13:00 · ฿4.3K"></div>
-              <div class="hm-cell l5" title="ส. 14:00 · ฿5.5K"></div>
-              <div class="hm-cell l5" title="ส. 15:00 · ฿5.8K"></div>
-              <div class="hm-cell l5" title="ส. 16:00 · ฿6.0K"></div>
-              <div class="hm-cell l5" title="ส. 17:00 · ฿6.5K"></div>
-              <div class="hm-cell l5 peak" title="ส. 18:00 · ฿7.2K (Peak สูงสุด)"></div>
-              <div class="hm-cell l5" title="ส. 19:00 · ฿6.4K"></div>
-              <div class="hm-cell l4" title="ส. 20:00 · ฿4.6K"></div>
-              <div class="hm-cell l4" title="ส. 21:00 · ฿4.0K"></div>
-              <div class="hm-cell l3" title="ส. 22:00 · ฿3.0K"></div>
-              <div class="hm-row-total" style="color:var(--destructive)">฿63K</div>
-
-              <!-- Sunday -->
-              <div class="hm-day weekend">อาทิตย์</div>
-              <div class="hm-cell l3" title="อา. 10:00 · ฿2.6K"></div>
-              <div class="hm-cell l3" title="อา. 11:00 · ฿3.0K"></div>
-              <div class="hm-cell l4" title="อา. 12:00 · ฿3.8K"></div>
-              <div class="hm-cell l4" title="อา. 13:00 · ฿4.2K"></div>
-              <div class="hm-cell l5" title="อา. 14:00 · ฿5.4K"></div>
-              <div class="hm-cell l5" title="อา. 15:00 · ฿5.6K"></div>
-              <div class="hm-cell l5" title="อา. 16:00 · ฿5.8K"></div>
-              <div class="hm-cell l5" title="อา. 17:00 · ฿6.2K"></div>
-              <div class="hm-cell l5 peak" title="อา. 18:00 · ฿6.8K (Peak สูงสุด)"></div>
-              <div class="hm-cell l5" title="อา. 19:00 · ฿6.0K"></div>
-              <div class="hm-cell l4" title="อา. 20:00 · ฿4.4K"></div>
-              <div class="hm-cell l3" title="อา. 21:00 · ฿3.6K"></div>
-              <div class="hm-cell l3" title="อา. 22:00 · ฿2.8K"></div>
-              <div class="hm-row-total" style="color:var(--destructive)">฿60K</div>
-
-              <!-- Footer: hourly average -->
-              <div class="hm-corner">เฉลี่ย/ชม</div>
-              <div class="hm-col-total">2K</div>
-              <div class="hm-col-total">2K</div>
-              <div class="hm-col-total">3K</div>
-              <div class="hm-col-total">3K</div>
-              <div class="hm-col-total">4K</div>
-              <div class="hm-col-total">4K</div>
-              <div class="hm-col-total">4K</div>
-              <div class="hm-col-total peak-col">5K</div>
-              <div class="hm-col-total peak-col">6K</div>
-              <div class="hm-col-total peak-col">5K</div>
-              <div class="hm-col-total">3K</div>
-              <div class="hm-col-total">2K</div>
-              <div class="hm-col-total">2K</div>
-              <div class="hm-grand">฿327K</div>
+          <div class="card-body" style="padding:0">
+            <div style="overflow-x:auto">
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th style="min-width:120px">พนักงาน</th>
+                    <th style="text-align:center;background:var(--brand-50);color:var(--primary);min-width:70px">จ.&nbsp;26<br><span style="font-weight:400;font-size:0.65rem">วันนี้</span></th>
+                    <th style="text-align:center;min-width:70px">อ.&nbsp;27</th>
+                    <th style="text-align:center;min-width:70px">พ.&nbsp;28</th>
+                    <th style="text-align:center;min-width:70px">พฤ.&nbsp;29</th>
+                    <th style="text-align:center;min-width:70px">ศ.&nbsp;30</th>
+                    <th style="text-align:center;min-width:70px;color:var(--primary)">ส.&nbsp;31</th>
+                    <th style="text-align:center;min-width:70px;color:var(--primary)">อา.&nbsp;1</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><div style="font-weight:600;font-size:0.82rem">นภัสสร ก.</div><div class="text-xs text-muted">เต็มเวลา</div></td>
+                    <td style="text-align:center;background:var(--brand-50)"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--brand-50);color:var(--primary);font-size:0.72rem;font-weight:600;border:1px solid var(--primary)">บ่าย</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--brand-50);color:var(--primary);font-size:0.72rem;font-weight:600">บ่าย</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--muted);color:var(--muted-foreground);font-size:0.72rem">OFF</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--brand-50);color:var(--primary);font-size:0.72rem;font-weight:600">บ่าย</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--brand-50);color:var(--primary);font-size:0.72rem;font-weight:600">บ่าย</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--info-bg);color:var(--info);font-size:0.72rem;font-weight:600">เช้า</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--muted);color:var(--muted-foreground);font-size:0.72rem">OFF</span></td>
+                  </tr>
+                  <tr>
+                    <td><div style="font-weight:600;font-size:0.82rem">ศิริพร ม.</div><div class="text-xs text-muted">เต็มเวลา</div></td>
+                    <td style="text-align:center;background:var(--brand-50)"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--info-bg);color:var(--info);font-size:0.72rem;font-weight:600;border:1px solid var(--info)">เช้า</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--info-bg);color:var(--info);font-size:0.72rem;font-weight:600">เช้า</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--info-bg);color:var(--info);font-size:0.72rem;font-weight:600">เช้า</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--muted);color:var(--muted-foreground);font-size:0.72rem">OFF</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--info-bg);color:var(--info);font-size:0.72rem;font-weight:600">เช้า</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--brand-50);color:var(--primary);font-size:0.72rem;font-weight:600">บ่าย</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--brand-50);color:var(--primary);font-size:0.72rem;font-weight:600">บ่าย</span></td>
+                  </tr>
+                  <tr>
+                    <td><div style="font-weight:600;font-size:0.82rem">กิตติพงษ์ ต.</div><div class="text-xs text-muted">เต็มเวลา</div></td>
+                    <td style="text-align:center;background:var(--brand-50)"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--muted);color:var(--muted-foreground);font-size:0.72rem;border:1px solid var(--border)">OFF</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--info-bg);color:var(--info);font-size:0.72rem;font-weight:600">เช้า</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--brand-50);color:var(--primary);font-size:0.72rem;font-weight:600">บ่าย</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--info-bg);color:var(--info);font-size:0.72rem;font-weight:600">เช้า</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--brand-50);color:var(--primary);font-size:0.72rem;font-weight:600">บ่าย</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--info-bg);color:var(--info);font-size:0.72rem;font-weight:600">เช้า</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--info-bg);color:var(--info);font-size:0.72rem;font-weight:600">เช้า</span></td>
+                  </tr>
+                  <tr>
+                    <td><div style="font-weight:600;font-size:0.82rem">ประภาพร ก.</div><div class="text-xs text-muted">พาร์ทไทม์</div></td>
+                    <td style="text-align:center;background:var(--brand-50)"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--brand-50);color:var(--primary);font-size:0.72rem;font-weight:600;border:1px solid var(--primary)">บ่าย</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--muted);color:var(--muted-foreground);font-size:0.72rem">OFF</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--brand-50);color:var(--primary);font-size:0.72rem;font-weight:600">บ่าย</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--brand-50);color:var(--primary);font-size:0.72rem;font-weight:600">บ่าย</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--muted);color:var(--muted-foreground);font-size:0.72rem">OFF</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--brand-50);color:var(--primary);font-size:0.72rem;font-weight:600">บ่าย</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--brand-50);color:var(--primary);font-size:0.72rem;font-weight:600">บ่าย</span></td>
+                  </tr>
+                  <tr>
+                    <td><div style="font-weight:600;font-size:0.82rem">วชิรา ส.</div><div class="text-xs text-muted">เต็มเวลา</div></td>
+                    <td style="text-align:center;background:var(--brand-50)"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--info-bg);color:var(--info);font-size:0.72rem;font-weight:600;border:1px solid var(--info)">เช้า</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--info-bg);color:var(--info);font-size:0.72rem;font-weight:600">เช้า</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--info-bg);color:var(--info);font-size:0.72rem;font-weight:600">เช้า</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--info-bg);color:var(--info);font-size:0.72rem;font-weight:600">เช้า</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--muted);color:var(--muted-foreground);font-size:0.72rem">OFF</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--muted);color:var(--muted-foreground);font-size:0.72rem">OFF</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--info-bg);color:var(--info);font-size:0.72rem;font-weight:600">เช้า</span></td>
+                  </tr>
+                  <tr>
+                    <td><div style="font-weight:600;font-size:0.82rem">อภิเชษฐ์ ช.</div><div class="text-xs text-muted">พาร์ทไทม์</div></td>
+                    <td style="text-align:center;background:var(--brand-50)"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--muted);color:var(--muted-foreground);font-size:0.72rem;border:1px solid var(--border)">OFF</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--muted);color:var(--muted-foreground);font-size:0.72rem">OFF</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--brand-50);color:var(--primary);font-size:0.72rem;font-weight:600">บ่าย</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--muted);color:var(--muted-foreground);font-size:0.72rem">OFF</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--brand-50);color:var(--primary);font-size:0.72rem;font-weight:600">บ่าย</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--brand-50);color:var(--primary);font-size:0.72rem;font-weight:600">บ่าย</span></td>
+                    <td style="text-align:center"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:var(--muted);color:var(--muted-foreground);font-size:0.72rem">OFF</span></td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
-
-            <div class="heatmap-legend">
-              <span>น้อย</span>
-              <span class="heatmap-legend-cells">
-                <span class="heatmap-legend-cell" style="background:oklch(0.92 0.04 28)"></span>
-                <span class="heatmap-legend-cell" style="background:oklch(0.82 0.10 28)"></span>
-                <span class="heatmap-legend-cell" style="background:oklch(0.70 0.17 28)"></span>
-                <span class="heatmap-legend-cell" style="background:oklch(0.60 0.22 28)"></span>
-                <span class="heatmap-legend-cell" style="background:oklch(0.50 0.24 28)"></span>
-              </span>
-              <span>มาก</span>
-              <span style="margin-left:0.75rem; display:inline-flex; align-items:center; gap:0.25rem">
-                <span style="display:inline-block; width:14px; height:14px; background:oklch(0.50 0.24 28); border-radius:3px; color:white; font-size:9px; line-height:14px; text-align:center">★</span>
-                Peak สูงสุด
-              </span>
-              <span style="margin-left:auto">Hover ที่ช่องเพื่อดูยอดละเอียด</span>
-            </div>
-
-            <div class="heatmap-insights">
-              <div class="heatmap-insight peak">
-                <div class="ins-label">ช่วง Peak สูงสุด</div>
-                <div class="ins-value">เสาร์ 18:00 · ฿7.2K</div>
-                <div class="text-xs text-muted mt-1">แนะนำเพิ่มพนักงาน 1 คน</div>
-              </div>
-              <div class="heatmap-insight low">
-                <div class="ins-label">ช่วง Low Traffic</div>
-                <div class="ins-value">จ.-พ. 10:00-12:00</div>
-                <div class="text-xs text-muted mt-1">ลองทำ Happy Hour ลด 20%</div>
-              </div>
-              <div class="heatmap-insight suggest">
-                <div class="ins-label">โอกาส (เทียบสาขาอื่น)</div>
-                <div class="ins-value">อา. 21:00-22:00</div>
-                <div class="text-xs text-muted mt-1">บางสาขาขายดีช่วงนี้ · ลองยืดเวลา</div>
-              </div>
+            <div style="padding:0.65rem 1rem;border-top:1px solid var(--border);display:flex;align-items:center;gap:1rem;flex-wrap:wrap;font-size:0.75rem;color:var(--muted-foreground)">
+              <span style="display:inline-flex;align-items:center;gap:4px"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--info-bg);border:1px solid var(--info)"></span>เช้า 09:00&#8211;15:00</span>
+              <span style="display:inline-flex;align-items:center;gap:4px"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--brand-50);border:1px solid var(--primary)"></span>บ่าย 15:00&#8211;21:00</span>
+              <span style="display:inline-flex;align-items:center;gap:4px"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--muted);border:1px solid var(--border)"></span>OFF</span>
+              <span style="margin-left:auto;font-weight:600;color:var(--foreground)">วันนี้: เช้า 2 &#183; บ่าย 2 &#183; OFF 2</span>
             </div>
           </div>
         </div>
@@ -776,21 +666,19 @@
       <div class="page-header">
         <div>
           <h2>อนุมัติคำขอจาก Cashier</h2>
-          <p>Void / Refund / ส่วนลดพิเศษ / <b>ขอแก้เมนู</b> · พิจารณาแล้วส่งต่อ HQ ได้ · บันทึก Activity Log อัตโนมัติ</p>
+          <p>Void / Refund · พิจารณาแล้วบันทึก Activity Log อัตโนมัติ</p>
         </div>
       </div>
 
-      <div class="grid grid-4 mb-4">
-        <div class="stat"><div class="stat-label">รออนุมัติ</div><div class="stat-value" style="color:var(--warning)">6</div><div class="stat-delta">ใหม่ 3 รายการ</div></div>
+      <div class="grid grid-3 mb-4">
+        <div class="stat"><div class="stat-label">รออนุมัติ</div><div class="stat-value" style="color:var(--warning)">3</div><div class="stat-delta">ใหม่ 2 รายการ</div></div>
         <div class="stat"><div class="stat-label">อนุมัติวันนี้</div><div class="stat-value">3</div><div class="stat-delta">รวม ฿1,189</div></div>
-        <div class="stat"><div class="stat-label">ขอแก้เมนู (รอส่ง HQ)</div><div class="stat-value" style="color:var(--primary)">1</div><div class="stat-delta">ใหม่วันนี้</div></div>
         <div class="stat"><div class="stat-label">เวลาเฉลี่ยตอบรับ</div><div class="stat-value">3.2 นาที</div><div class="stat-delta up">เร็วกว่า KPI</div></div>
       </div>
 
       <div class="tabs-line">
-        <button class="tab-line active" data-approval-tab onclick="switchApprovalTab(this,'all')">ทั้งหมด (6)</button>
-        <button class="tab-line" data-approval-tab onclick="switchApprovalTab(this,'vr')">Void / Refund / ส่วนลด (5)</button>
-        <button class="tab-line" data-approval-tab onclick="switchApprovalTab(this,'menu')">ขอแก้เมนู (1) <span class="badge badge-destructive" style="margin-left:0.25rem; font-size:0.65rem; padding:1px 5px">ใหม่</span></button>
+        <button class="tab-line active" data-approval-tab onclick="switchApprovalTab(this,'all')">ทั้งหมด (3)</button>
+        <button class="tab-line" data-approval-tab onclick="switchApprovalTab(this,'vr')">Void / Refund (3)</button>
         <button class="tab-line" data-approval-tab onclick="switchApprovalTab(this,'history')">ประวัติ</button>
       </div>
 
@@ -798,30 +686,6 @@
       <h3 class="section-h">คำขอที่รออนุมัติ</h3>
       <div class="grid" style="grid-template-columns: 1fr; gap:0.75rem">
 
-        <!-- ★ Menu Change Request from Cashier (new flow) -->
-        <div class="card" data-atype="menu" style="border-left:3px solid var(--primary)">
-          <div style="padding:1rem 1.25rem; display:flex; gap:1rem; align-items:start">
-            <div class="avatar">นภ</div>
-            <div style="flex:1">
-              <div class="flex items-center gap-2 mb-1" style="flex-wrap:wrap">
-                <b>ขอแก้ไขเมนู: เพิ่ม Mochi ใน Topping</b>
-                <span class="badge" style="background:var(--primary); color:#fff; font-size:0.7rem">ขอแก้เมนู</span>
-                <span class="badge badge-destructive" style="font-size:0.7rem">ใหม่</span>
-                <span class="text-xs text-muted">· ส่งเมื่อ 14:35 (วันนี้)</span>
-              </div>
-              <div class="text-sm mb-1">นภัสสร ก. (Cashier ID 4012) · <i>"ลูกค้าถาม Mochi Topping บ่อยมากในสัปดาห์นี้ ประมาณ 5-8 คน/วัน ขอให้พิจารณาเพิ่มในรายการ Topping"</i></div>
-              <div class="text-xs text-muted">ประเภท: เพิ่ม Topping ใหม่ · ราคาที่แนะนำ ฿25 · รอ Branch FM พิจารณา</div>
-              <div class="alert alert-info mt-2" style="font-size:0.78rem; padding:0.5rem 0.75rem">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-                <div>ถ้าเห็นด้วย กด <b>"ส่งต่อให้ HQ"</b> พร้อมความเห็น Branch FM · HQ จะตัดสินใจขั้นสุดท้าย</div>
-              </div>
-            </div>
-            <div class="flex gap-2" style="flex-shrink:0; flex-direction:column; align-items:flex-end">
-              <button class="btn btn-default btn-sm" onclick="App.openModal('modal-forward-hq')">ส่งต่อให้ HQ →</button>
-              <button class="btn btn-destructive btn-sm" onclick="showBranchToast('ปฏิเสธแล้ว · แจ้ง Cashier นภัสสร ก. แล้ว')">ปฏิเสธ</button>
-            </div>
-          </div>
-        </div>
 
         <div class="card" data-atype="void">
           <div style="padding:1rem 1.25rem; display:flex; gap:1rem; align-items:center">
@@ -837,7 +701,7 @@
             </div>
             <div class="flex gap-2">
               <button class="btn btn-outline btn-sm">ดูบิล</button>
-              <button class="btn btn-destructive btn-sm">ปฏิเสธ</button>
+              <button class="btn btn-default btn-sm">ปฏิเสธ</button>
               <button class="btn btn-default btn-sm">อนุมัติ</button>
             </div>
           </div>
@@ -857,30 +721,12 @@
             </div>
             <div class="flex gap-2">
               <button class="btn btn-outline btn-sm">ดูบิล</button>
-              <button class="btn btn-destructive btn-sm">ปฏิเสธ</button>
+              <button class="btn btn-default btn-sm">ปฏิเสธ</button>
               <button class="btn btn-default btn-sm">อนุมัติ</button>
             </div>
           </div>
         </div>
 
-        <div class="card" data-atype="discount">
-          <div style="padding:1rem 1.25rem; display:flex; gap:1rem; align-items:center">
-            <div class="avatar">นภ</div>
-            <div style="flex:1">
-              <div class="flex items-center gap-2 mb-1">
-                <b>ส่วนลดพิเศษ 30%: บิลกำลังเปิด</b>
-                <span class="badge badge-warning">Discount</span>
-                <span class="text-xs text-muted">· ขอเมื่อ 14:30 (2 นาที)</span>
-              </div>
-              <div class="text-sm">นภัสสร ก. · "คุณวิชิต ค. ซื้อ Family Pack 2 ชุด ขอส่วนลดพิเศษ รบกวนพิจารณา"</div>
-              <div class="text-xs text-muted mt-1">2x Family Pack ฿858 → ลด 30% เหลือ ฿600.60</div>
-            </div>
-            <div class="flex gap-2">
-              <button class="btn btn-destructive btn-sm">ปฏิเสธ</button>
-              <button class="btn btn-default btn-sm">อนุมัติ</button>
-            </div>
-          </div>
-        </div>
 
         <div class="card" data-atype="void">
           <div style="padding:1rem 1.25rem; display:flex; gap:1rem; align-items:center">
@@ -895,7 +741,7 @@
             </div>
             <div class="flex gap-2">
               <button class="btn btn-outline btn-sm">ดูบิล</button>
-              <button class="btn btn-destructive btn-sm">ปฏิเสธ</button>
+              <button class="btn btn-default btn-sm">ปฏิเสธ</button>
               <button class="btn btn-default btn-sm">อนุมัติ</button>
             </div>
           </div>
@@ -912,7 +758,6 @@
             <tbody>
               <tr><td>26 พ.ค. 12:55</td><td><span class="badge badge-warning">Refund</span></td><td>#B-20260526-008</td><td>นภัสสร</td><td class="td-num">฿89</td><td>ลูกค้าทดลอง</td><td><span class="status-pill online">อนุมัติ</span></td></tr>
               <tr><td>25 พ.ค. 18:20</td><td><span class="badge badge-destructive">Void</span></td><td>#B-20260525-098</td><td>กิตติพงษ์</td><td class="td-num">฿259</td><td>กดผิดเมนู</td><td><span class="status-pill online">อนุมัติ</span></td></tr>
-              <tr><td>25 พ.ค. 15:05</td><td><span class="badge badge-warning">Discount</span></td><td>เปิดบิลใหม่</td><td>นภัสสร</td><td class="td-num">฿180</td><td>ส่วนลดพิเศษ</td><td><span class="status-pill alert">ปฏิเสธ</span></td></tr>
               <tr><td>24 พ.ค. 16:42</td><td><span class="badge badge-warning">Refund</span></td><td>#B-20260524-067</td><td>ศิริพร</td><td class="td-num">฿149</td><td>ของละลาย</td><td><span class="status-pill online">อนุมัติ</span></td></tr>
             </tbody>
           </table>
@@ -1006,7 +851,7 @@
       <div class="page-header">
         <div>
           <h2>กล่องข้อความจาก HQ</h2>
-          <p>รับประกาศ · งานมอบหมาย · ส่งคำขอกลับ (ขอแก้เมนู, ขอส่วนลดพิเศษ)</p>
+          <p>รับประกาศ · งานมอบหมาย</p>
         </div>
         <div class="flex gap-2">
           <button class="btn btn-default">+ ส่งคำขอใหม่</button>
@@ -1085,15 +930,6 @@
               <div class="text-sm">เปลี่ยนซัพพลายเออร์ Pistachio paste — สูตรปรับใหม่ ลด wastage 8%</div>
             </div>
 
-            <div style="padding:1rem 1.25rem">
-              <div class="flex items-center gap-2 mb-1">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
-                <b>คำขอแก้เมนู — เพิ่ม Mochi Topping</b>
-                <span class="badge badge-warning">รอ HQ พิจารณา</span>
-                <span class="text-xs text-muted" style="margin-left:auto">15 พ.ค.</span>
-              </div>
-              <div class="text-sm">ส่งคำขอเพิ่ม Mochi เป็นตัวเลือก Topping (ลูกค้าวัยรุ่นถามบ่อย) · รอ HQ พิจารณา 11 วัน</div>
-            </div>
           </div>
         </div>
       </div>
@@ -1102,40 +938,6 @@
   </main>
 </div>
 
-<!-- Forward to HQ Modal (Branch FM → HQ) -->
-<div class="modal-backdrop hidden" id="modal-forward-hq">
-  <div class="modal" style="max-width:500px">
-    <div class="modal-header">
-      <div>
-        <h3>ส่งต่อคำขอให้ HQ</h3>
-        <div class="text-xs text-muted">เพิ่มความเห็น Branch Manager ก่อนส่งต่อ — HQ จะเห็นทั้งคำขอเดิมและความเห็นของคุณ</div>
-      </div>
-    </div>
-    <div class="modal-body">
-      <div style="background:var(--muted); border-radius:var(--radius); padding:0.75rem 1rem; margin-bottom:0.85rem; font-size:0.82rem; border-left:3px solid var(--primary)">
-        <div class="text-muted mb-1" style="font-size:0.75rem">คำขอจาก Cashier (นภัสสร ก.) ·  14:35 วันนี้</div>
-        <b>ขอเพิ่ม Mochi ใน Topping · ราคาแนะนำ ฿25</b>
-        <div style="margin-top:0.35rem; color:var(--muted-foreground)">"ลูกค้าถาม Mochi Topping บ่อยมากในสัปดาห์นี้ ประมาณ 5-8 คน/วัน..."</div>
-      </div>
-      <div class="input-group mb-3">
-        <label>ความเห็น Branch Manager <span style="color:var(--destructive)">*</span></label>
-        <textarea class="textarea" rows="3" id="forward-comment" placeholder="เช่น ยืนยันว่าลูกค้าถามจริงเป็นประจำ เห็นควรให้ HQ พิจารณาเพิ่มในเมนูสำหรับสาขา Siam Square..."></textarea>
-        <div class="hint">ความเห็นนี้จะปรากฏพร้อมกับคำขอเดิมใน HQ Approval Hub</div>
-      </div>
-      <div class="alert alert-warning" style="font-size:0.79rem; padding:0.6rem 0.75rem">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/></svg>
-        <div>การส่งต่อหมายถึงคุณ <b>รับรอง</b>ว่าคำขอนี้สมเหตุสมผล · HQ อาจอนุมัติ / ปฏิเสธ / ขอข้อมูลเพิ่ม</div>
-      </div>
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-ghost" data-modal-close>ยกเลิก</button>
-      <button class="btn btn-default" onclick="forwardToHQ()">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
-        ยืนยันส่งต่อให้ HQ
-      </button>
-    </div>
-  </div>
-</div>
 
 <!-- ══════════════════════════════════════════════
      STAFF PROFILE MODAL
@@ -1359,15 +1161,7 @@
     showBranchToast._tmr = setTimeout(() => { t.style.opacity = '0'; }, 2800);
   }
 
-  function forwardToHQ() {
-    const comment = document.getElementById('forward-comment').value.trim();
-    if (!comment) { alert('กรุณาระบุความเห็น Branch Manager ก่อนส่งต่อ'); return; }
-    App.closeModal('modal-forward-hq');
-    showBranchToast('✓ ส่งต่อให้ HQ แล้ว · HQ จะพิจารณาภายใน 24 ชม. และแจ้งผลกลับมา');
-  }
-
   window.showBranchToast = showBranchToast;
-  window.forwardToHQ = forwardToHQ;
 
   // ── Bell dropdown ──────────────────────────────────────────────
   function toggleBellDropdown() {
@@ -1404,9 +1198,7 @@
         if (tabId === 'all') {
           card.style.display = '';
         } else if (tabId === 'vr') {
-          card.style.display = ['void','refund','discount'].indexOf(card.dataset.atype) !== -1 ? '' : 'none';
-        } else if (tabId === 'menu') {
-          card.style.display = card.dataset.atype === 'menu' ? '' : 'none';
+          card.style.display = ['void','refund'].indexOf(card.dataset.atype) !== -1 ? '' : 'none';
         }
       });
     }
@@ -1431,9 +1223,7 @@
       shift:'08:00–21:30', phone:'081-234-5678', startDate:'15 มี.ค. 2566',
       salesMonth:'฿182,400', billsMonth:'524', hoursMonth:'112', ot:'8',
       approvals:[
-        {date:'26 พ.ค. 14:35', type:'ขอแก้เมนู', detail:'เพิ่ม Mochi ใน Topping', result:'รออนุมัติ', rc:'warn'},
-        {date:'26 พ.ค. 14:30', type:'Discount',  detail:'ส่วนลด 30% บิล #011',    result:'รออนุมัติ', rc:'warn'},
-        {date:'25 พ.ค. 12:55', type:'Void',       detail:'ยกเลิกบิล #007',          result:'อนุมัติ',   rc:'online'}
+        {date:'25 พ.ค. 12:55', type:'Void', detail:'ยกเลิกบิล #007', result:'อนุมัติ', rc:'online'}
       ],
       schedule:['08–21:30','08–21:30','08–21:30','08–21:30','08–21:30','OFF','OFF']
     },
