@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>88 Gelato — Franchise POS Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css?v=4" />
+  <style>
+    .landing {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      background:
+        radial-gradient(circle at 10% 10%, oklch(0.557 0.241 28.59 / 0.08), transparent 50%),
+        radial-gradient(circle at 90% 80%, oklch(0.557 0.241 28.59 / 0.05), transparent 40%),
+        var(--background);
+    }
+    .landing-nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 2.5rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--card);
+    }
+    .landing-brand { display: flex; align-items: center; gap: 0.8rem; }
+    .landing-brand .logo-mark {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: var(--primary); color: white;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1rem;
+    }
+    .landing-brand h1 { font-size: 1.15rem; font-weight: 700; }
+    .landing-brand span { font-size: 0.75rem; color: var(--muted-foreground); }
+
+    .landing-hero {
+      flex: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    .landing-hero .badge { margin-bottom: 1.25rem; }
+    .landing-hero h2 {
+      font-size: 2.75rem; font-weight: 800; line-height: 1.1;
+      letter-spacing: -0.02em; margin-bottom: 1rem;
+      max-width: 720px;
+    }
+    .landing-hero h2 .accent { color: var(--primary); }
+    .landing-hero p {
+      font-size: 1.05rem; color: var(--muted-foreground);
+      max-width: 600px; margin-bottom: 2.5rem;
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      width: 100%; max-width: 1100px;
+    }
+    @media (max-width: 900px) { .role-grid { grid-template-columns: 1fr; } }
+
+    .role-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-2xl);
+      padding: 1.75rem;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s;
+      display: flex; flex-direction: column;
+      cursor: pointer; text-decoration: none;
+      color: inherit;
+    }
+    .role-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary);
+    }
+    .role-icon {
+      width: 56px; height: 56px; border-radius: 14px;
+      background: var(--brand-50); color: var(--primary);
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .role-icon svg { width: 28px; height: 28px; }
+    .role-card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .role-card .role-sub { font-size: 0.8rem; color: var(--muted-foreground); margin-bottom: 1rem; }
+    .role-card ul {
+      list-style: none; padding: 0; margin: 0 0 1.25rem;
+      font-size: 0.85rem;
+    }
+    .role-card ul li {
+      padding: 0.3rem 0;
+      display: flex; align-items: center; gap: 0.5rem;
+      color: var(--foreground);
+    }
+    .role-card ul li::before {
+      content: ''; width: 4px; height: 4px;
+      background: var(--primary); border-radius: 50%; flex-shrink: 0;
+    }
+    .role-card .role-cta {
+      margin-top: auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 0.75rem; border-top: 1px solid var(--border);
+      font-size: 0.85rem; font-weight: 600;
+      color: var(--primary);
+    }
+
+    .landing-footer {
+      padding: 1rem 2.5rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<div class="landing">
+  <nav class="landing-nav">
+    <div class="landing-brand">
+      <div class="logo-mark">88</div>
+      <div>
+        <h1>88 Gelato</h1>
+        <span>Franchise POS Platform · Demo UI</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="design-system.html" class="btn btn-ghost btn-sm">Design System</a>
+      <a href="#" class="btn btn-default btn-sm">เข้าสู่ระบบ</a>
+    </div>
+  </nav>
+
+  <section class="landing-hero">
+    <span class="badge badge-default">v1.0 · Web Preview</span>
+    <h2>เครื่องมือบริหารธุรกิจ <span class="accent">เจลาโต้แฟรนไชส์</span> ครบทุกมิติ</h2>
+    <p>
+      ระบบเดียวที่ครอบคลุมการขายหน้าร้าน, การบริหารสาขา, การควบคุมเครือทั้งหมดของแบรนด์
+      และการคำนวณค่าธรรมเนียม Royalty อัตโนมัติ — เลือกบทบาทเพื่อเริ่มสำรวจ UI
+    </p>
+
+    <div class="role-grid">
+
+      <a href="pos.html" class="role-card">
+        <div class="role-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="14" x="2" y="3" rx="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+        </div>
+        <h3>Cashier / Staff</h3>
+        <div class="role-sub">POS หน้าร้าน — ขาย, รับเงิน, เปิด-ปิดกะ</div>
+        <ul>
+          <li>เลือก Scoop, Mix Flavor, Topping</li>
+          <li>รับเงิน 3 ช่องทาง (เงินสด/บัตร/QR)</li>
+          <li>แยก-รวมบิล, พิมพ์ใบเสร็จ, Void/Refund</li>
+          <li>เปิดกะ + ปิดกะ + สรุปเงินสด</li>
+        </ul>
+        <div class="role-cta">
+          <span>เปิด POS Terminal</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <a href="branch.html" class="role-card">
+        <div class="role-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <h3>Branch Manager</h3>
+        <div class="role-sub">เจ้าของสาขาแฟรนไชส์ — บริหารสาขาตัวเอง</div>
+        <ul>
+          <li>Dashboard สาขา + เป้า/Top Menu</li>
+          <li>จัดการพนักงาน + ตารางกะ</li>
+          <li>อนุมัติ Void/Refund + Royalty Statement</li>
+        </ul>
+        <div class="role-cta">
+          <span>เปิด Branch Dashboard</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <a href="hq.html" class="role-card">
+        <div class="role-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 22h20"/><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12l4 2 4-2 1.13.55a2 2 0 0 0 1.8 0l.17-.1a2 2 0 0 1 1.8 0L22 13l-2 4-2.36.4"/><path d="M2 22h20"/><path d="M6 18h12V6.6L12 2 6 6.6Z"/>
+          </svg>
+        </div>
+        <h3>HQ Admin</h3>
+        <div class="role-sub">เจ้าของแบรนด์ 88Gelato — ควบคุมทุกสาขา</div>
+        <ul>
+          <li>Live Monitor + Compare/Ranking ทุกสาขา</li>
+          <li>Recipe/BOM, สต๊อก, Royalty Calculation</li>
+          <li>Permission, Audit, Fraud Prevention</li>
+          <li>Reporting, Analytics, Integration</li>
+        </ul>
+        <div class="role-cta">
+          <span>เปิด HQ Console</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <footer class="landing-footer">
+    Built with the Kids Kingdom Design System · Noto Sans Thai · OKLch color space · © 88 Gelato 2026
+  </footer>
+</div>
+
+</body>
+</html>
