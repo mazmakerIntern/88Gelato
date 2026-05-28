@@ -1,0 +1,19 @@
+{
+  "name": "88gelato",
+  "version": "1.0.0",
+  "description": "88 Gelato — Franchise POS Platform UI Preview",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx --yes http-server . -p 3000 -c-1 -o",
+    "dev": "npx --yes http-server . -p 3000 -c-1",
+    "test": "playwright test"
+  },
+  "keywords": ["pos", "franchise", "gelato"],
+  "author": "MAZ Maker",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^25.9.1"
+  }
+}
